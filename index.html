@@ -222,13 +222,13 @@ function comparar(){
   const dif=A.hora_extra_h-P.hora_extra_h;
   const medP=P.dias_depois_do_fim?P.hora_extra_h/P.dias_depois_do_fim:0,medA=A.dias_depois_do_fim?A.hora_extra_h/A.dias_depois_do_fim:0;
   $("finding").textContent=`A rota proposta atende ${P.bairros===n?"todos os "+n:P.bairros+" de "+n} bairros com ${num(dif)} h a menos de hora extra por semana.`;
-  $("finding2").textContent=`Ela passa das ${D.jornada.fim} em ${P.dias_depois_do_fim} dos ${P.caminhao_dias} caminhão-dias, em média ${num(medP)} h em cada; hoje são ${A.dias_depois_do_fim} caminhão-dias, em média ${num(medA)} h em cada.`;
+  $("finding2").textContent=`Ela tem hora extra em ${P.dias_depois_do_fim} dos ${P.caminhao_dias} caminhão-dias, em média ${num(medP)} h em cada; hoje são ${A.dias_depois_do_fim} caminhão-dias, em média ${num(medA)} h em cada. Só conta como hora extra o que passa mais de ${D.jornada.tolerancia_min} min das ${D.jornada.fim}.`;
   const tm=r=>`${hora(r.termino_mais_tarde.hora)}`;
   const linhas=[
     ["Bairros atendidos",r=>`${r.bairros} de ${n}`,r=>r.bairros,1],
     ["Material coletado",r=>`${num(r.cobertura_m3)} m³ (${num(100*r.cobertura_m3/r.demanda_m3)}%)`,r=>r.cobertura_m3,1],
     ["Hora extra na semana",r=>`${num(r.hora_extra_h)} h`,r=>r.hora_extra_h,-1],
-    [`Caminhão-dias depois das ${D.jornada.fim}`,r=>`${r.dias_depois_do_fim} de ${r.caminhao_dias}`,r=>r.dias_depois_do_fim,-1],
+    [`Caminhão-dias com hora extra`,r=>`${r.dias_depois_do_fim} de ${r.caminhao_dias}`,r=>r.dias_depois_do_fim,-1],
     ["Término mais tarde",r=>tm(r)+` <span class="det">${esc(DIAS[r.termino_mais_tarde.dia]?.[0]||"")} · ${esc(nomeCam(r.termino_mais_tarde.caminhao))}</span>`,r=>r.termino_mais_tarde.min,-1],
     ["Tempo de estrada",r=>`${r.estrada_min} min`,r=>r.estrada_min,-1],
     ["Viagens até o galpão",r=>`${r.viagens}`,r=>r.viagens,0]
@@ -327,13 +327,13 @@ function mostrar(){
       const mk=p.tipo==="bairro"?`<span class="n">${p.n}</span>`:p.tipo==="almoco"?`<span class="n l">A</span>`:`<span class="n g">G</span>`;
       const nome=p.tipo==="saida"?"Saída do galpão":p.tipo==="descarga"?"Descarga no galpão":p.tipo==="almoco"?"Almoço no galpão":p.local;
       const det=p.tipo==="saida"?"caminhão vazio":p.detalhe;
-      return `<li class="${minutos(p.hora)>fim?"late":""}"><time>${hora(p.hora)}</time>${mk}<div><b>${esc(nome)}</b><small>${esc(det)}</small></div></li>`}).join("")+
-      `<li class="${late?"late":""}"><time>${hora(d.termino)}</time><span class="n g">G</span><div><b>Fim do dia</b><small>${late?num(d.hora_extra_min/60)+" h depois das "+esc(D.jornada.fim):"dentro do horário"}</small></div></li>`;
+      return `<li class="${late&&minutos(p.hora)>fim?"late":""}"><time>${hora(p.hora)}</time>${mk}<div><b>${esc(nome)}</b><small>${esc(det)}</small></div></li>`}).join("")+
+      `<li class="${late?"late":""}"><time>${hora(d.termino)}</time><span class="n g">G</span><div><b>Fim do dia</b><small>${late?num(d.hora_extra_min/60)+" h depois das "+esc(D.jornada.fim):minutos(d.termino)>fim?"dentro da tolerância de "+D.jornada.tolerancia_min+" min":"dentro do horário"}</small></div></li>`;
     const g=$("gpx");g.style.display="";g.href=d.gpx;g.setAttribute("download",d.gpx.split("/").pop());
   }
   semana(S);
   desenhar(d);
-  $("nota").textContent=`${S.titulo}: ${S.descricao}.`+(S.resumo.bairros_fora.length?` Fora desta rota: ${S.resumo.bairros_fora.join(", ")}.`:"")+` Jornada ${D.jornada.inicio}–${D.jornada.fim}, descarga de ${D.jornada.descarga_min} min por viagem. Horários previstos pelo modelo; o tempo real pode variar.`;
+  $("nota").textContent=`${S.titulo}: ${S.descricao}.`+(S.resumo.bairros_fora.length?` Fora desta rota: ${S.resumo.bairros_fora.join(", ")}.`:"")+` Jornada ${D.jornada.inicio}–${D.jornada.fim}, descarga de ${D.jornada.descarga_min} min por viagem, hora extra só acima de ${D.jornada.tolerancia_min} min. Horários previstos pelo modelo; o tempo real pode variar.`;
 }
 
 function semana(S){
