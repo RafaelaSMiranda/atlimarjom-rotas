@@ -151,6 +151,20 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 .todos tr.atual td{border-top:2px solid var(--ink);font-weight:600}
 .todos .ruim{color:var(--warn)}
 .todos .bom{color:var(--good);font-weight:600}
+.busca{margin-bottom:22px;max-width:640px}
+.busca label{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:8px}
+.busca input{width:100%;font:16px Barlow,sans-serif;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.busca input:focus{outline:none;border-color:var(--good)}
+#achados{list-style:none;margin:8px 0 0;padding:0}
+#achados li{border-bottom:1px solid var(--line)}
+#achados button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;padding:10px 4px;cursor:pointer}
+#achados button:hover{background:var(--panel)}
+#achados b{font-weight:600;font-size:17px}
+#achados time{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;grid-row:span 2;align-self:center}
+#achados small{color:var(--soft);font-size:14px}
+#achados .dia{display:inline-block;font:700 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;background:var(--dc);border-radius:6px;padding:4px 8px;margin-right:6px}
+#achados .nada{padding:10px 4px;color:var(--soft)}
+#achados .fora b{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -192,6 +206,11 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 
 <div class="band painel"><div class="wrap">
   <div id="erro"></div>
+  <section class="busca" aria-label="Busca por bairro">
+    <label for="bairro">Quando passa no meu bairro?</label>
+    <input id="bairro" type="search" placeholder="Digite o nome do bairro" autocomplete="off" spellcheck="false">
+    <ul id="achados" aria-live="polite"></ul>
+  </section>
   <div class="controls">
     <div class="dias" id="days" role="group" aria-label="Dia da semana"></div>
     <div class="seg" id="trucks" role="group" aria-label="Caminhão"></div>
@@ -416,6 +435,25 @@ async function trajetos(k){
 }
 
 let vez=0;
+
+// busca por bairro na semana que está na tela: dia, caminhão e horário da coleta
+const semAcento=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function buscar(){
+  const q=semAcento($("bairro").value),S=D.semanas[chave()];
+  if(!q){$("achados").innerHTML="";return}
+  const nomes=Object.keys(D.bairros).filter(n=>semAcento(n).includes(q)).sort((a,b)=>semAcento(a).indexOf(q)-semAcento(b).indexOf(q)||a.localeCompare(b,"pt-BR")).slice(0,8);
+  if(!nomes.length){$("achados").innerHTML=`<li class="nada">Nenhum bairro com esse nome.</li>`;return}
+  let h="";
+  for(const n of nomes){
+    let achou=false;
+    for(const x of Object.values(S.dias))for(const p of x.paradas)if(p.tipo==="bairro"&&p.local===n){
+      achou=true;
+      h+=`<li><button data-d="${esc(x.dia)}" data-c="${esc(x.caminhao)}"><b>${esc(n)}</b><time>${hora(p.hora)}</time><small><span class="dia" style="--dc:var(--d-${esc(x.dia)})">${esc(DIAS[x.dia]?.[1]||x.dia)}</span>${esc(nomeCam(x.caminhao))} · ${esc(p.detalhe.split(" · ")[0])}</small></button></li>`;
+    }
+    if(!achou)h+=`<li class="nada fora"><b>${esc(n)}</b> · sem coleta nesta semana</li>`;
+  }
+  $("achados").innerHTML=h;
+}
 function mostrar(){
   document.body.dataset.t=cam;
   const k=chave(),S=D.semanas[k],titulo=modo==="atual"?"Rota atual":"Rota proposta";
@@ -427,7 +465,7 @@ function mostrar(){
   $("days").innerHTML=S.dias_semana.map(d=>`<button data-d="${esc(d)}" style="--dc:var(--d-${esc(d)})" aria-label="${esc(DIAS[d]?.[1]||d)}">${esc(DIAS[d]?.[0]||d)}</button>`).join("");
   $("trucks").innerHTML=S.caminhoes.map(c=>`<button class="trk" data-c="${esc(c)}"><b>${esc(nomeCam(c))}</b><small>baú ${num(D.caminhoes[c].capacidade_m3)} m³</small></button>`).join("");
   for(const b of $("semanas").children)b.setAttribute("aria-pressed",b.dataset.s===modo);
-  seletor();todos();
+  seletor();todos();buscar();
   for(const b of $("days").children)b.setAttribute("aria-pressed",b.dataset.d===dia);
   for(const b of $("trucks").children)b.setAttribute("aria-pressed",b.dataset.c===cam);
   comparar();
@@ -472,6 +510,8 @@ function semana(S,titulo){
 }
 
 $("semanas").addEventListener("click",e=>{const b=e.target.closest("button");if(b){modo=b.dataset.s;ir()}});
+$("bairro").addEventListener("input",buscar);
+$("achados").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dia=b.dataset.d;cam=b.dataset.c;ir();$("map").scrollIntoView({behavior:"smooth",block:"center"})});
 $("grupos").addEventListener("click",e=>{const b=e.target.closest("button");if(b)trocar(b.dataset.k,b.dataset.v)});
 $("todos").addEventListener("click",e=>{const t=e.target.closest("tr[data-s]");if(!t)return;if(t.dataset.s==="atual")modo="atual";else{modo="proposta";cen=t.dataset.s}ir()});
 $("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){dia=b.dataset.d;ir()}});
