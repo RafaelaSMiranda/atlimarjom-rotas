@@ -23,6 +23,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;--c:var(--c1)}
 body[data-t=c2]{--c:var(--c2)}
+body[data-t=c3]{--c:var(--c3)}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{padding-bottom:8px}
@@ -80,7 +81,7 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .actions{margin-top:16px;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;background:var(--c);color:var(--bg);text-decoration:none}
 .actions p{margin:8px 0 0;font-size:14px;color:var(--soft)}
-.week{display:grid;grid-template-columns:6.5em repeat(5,minmax(0,1fr));gap:6px}
+.week{display:grid;grid-template-columns:6.5em repeat(var(--nd,5),minmax(0,1fr));gap:6px}
 .week .h{font-weight:600;font-size:14px;color:var(--soft);align-self:end;padding:0 4px}
 .week .rl{font-weight:600;font-size:15px;align-self:center}
 .cell{font:inherit;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:8px;padding:8px 10px;min-height:64px;cursor:pointer}
@@ -92,7 +93,7 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .note{font-size:13px;color:var(--soft);margin-top:14px;max-width:80ch}
 #erro{display:none;padding:14px;border:1px solid var(--warn);border-radius:10px;color:var(--warn);margin-top:16px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#map{height:420px}}
-@media(max-width:600px){.week{grid-template-columns:4.4em repeat(5,minmax(0,1fr));gap:4px}.cell{padding:6px 5px;border-left-width:4px}.cell strong{font-size:18px}.cell span{display:none}.seg button{padding:0 12px}#semanas button{padding:0 14px}.trk small{display:none}.cmp th,.cmp td{padding:7px 4px;font-size:14px;white-space:normal}.cmp th:first-child,.cmp td:first-child{width:36%}.cmp .det,.cmp td small{display:block}}
+@media(max-width:600px){.week{grid-template-columns:3.6em repeat(var(--nd,5),minmax(0,1fr));gap:3px}.cell{padding:6px 5px;border-left-width:4px}.cell strong{font-size:18px}.cell span{display:none}.seg button{padding:0 12px}#semanas button{padding:0 14px}.trk small{display:none}.cmp th,.cmp td{padding:7px 4px;font-size:14px;white-space:normal}.cmp th:first-child,.cmp td:first-child{width:36%}.cmp .det,.cmp td small{display:block}}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tema{display:inline-flex;align-items:center;gap:8px;font:600 16px Barlow,sans-serif;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
 .tema svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -102,7 +103,7 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 :root[data-escuro] .leaflet-control-attribution,:root[data-escuro] .leaflet-bar a{background:#1c2723;color:#e6ecea}
 @media(max-width:600px){.tema span{display:none}.tema{padding:0 14px}}
 /* identidade da Atlimarjom: verde do cartaz da coleta, uma cor por dia */
-:root{--d-seg:#eb805b;--d-ter:#ea5b97;--d-qua:#e91c6a;--d-qui:#b44893;--d-sex:#6d4696}
+:root{--d-seg:#eb805b;--d-ter:#ea5b97;--d-qua:#e91c6a;--d-qui:#b44893;--d-sex:#6d4696;--d-sab:#2f6fb0;--c3:light-dark(#0a7a4a,#4fd39a)}
 .marca{background:var(--verde);color:#fff;padding:clamp(20px,3vw,36px) max(4vw,16px) clamp(24px,3vw,40px)}
 .marca h1{text-transform:uppercase;letter-spacing:.01em}
 .marca .sub{color:#fff;opacity:.9}
@@ -231,7 +232,7 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 <script src="leaflet.js"></script>
 <script>
 {
-const DIAS={seg:["Seg","Segunda"],ter:["Ter","Terça"],qua:["Qua","Quarta"],qui:["Qui","Quinta"],sex:["Sex","Sexta"]};
+const DIAS={seg:["Seg","Segunda"],ter:["Ter","Terça"],qua:["Qua","Quarta"],qui:["Qui","Quinta"],sex:["Sex","Sexta"],sab:["Sáb","Sábado"]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const num=(x,c=1)=>Number(x).toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});
@@ -259,21 +260,22 @@ function dimensoes(){
 }
 const rotulo=(k,v,r)=>r[v]??(k==="n_vizinhos"?v+" vizinhos":k==="caminhoes"?v+" caminhões":String(v));
 const frase=(k,v,f)=>f[v]??(k==="n_vizinhos"?"regra dos "+v+" vizinhos":k==="caminhoes"?v+" caminhões":String(v));
-const valores=k=>[...new Set(cenarios().map(c=>String(D.semanas[c].partes[k])))];
+const ORDEM={almoco:["fixo","janela"],extra:["sem","com"],sexta:["fixa","livre"],sabado:["nao","manha","inteiro"]};
+const valores=k=>[...new Set(cenarios().map(c=>String(D.semanas[c].partes[k])))].sort((a,b)=>ORDEM[k]?ORDEM[k].indexOf(a)-ORDEM[k].indexOf(b):a-b);
 
 function pronto(dados,dadosRuas){
   D=dados;ruas=dadosRuas;
   const lista=cenarios();
-  // começa no cenário com hora extra que menos usa hora extra, ou no primeiro
-  cen=lista.filter(c=>D.semanas[c].resumo.bairros_fora.length===0).sort((a,b)=>D.semanas[a].resumo.hora_extra_h-D.semanas[b].resumo.hora_extra_h)[0]||lista[0];
-  dia=D.dias[0];cam=Object.keys(D.caminhoes)[0];
-  $("days").innerHTML=D.dias.map(d=>`<button data-d="${esc(d)}" style="--dc:var(--d-${esc(d)})" aria-label="${esc(DIAS[d]?.[1]||d)}">${esc(DIAS[d]?.[0]||d)}</button>`).join("");
-  $("trucks").innerHTML=Object.entries(D.caminhoes).map(([c,v])=>`<button class="trk" data-c="${esc(c)}"><b>${esc(nomeCam(c))}</b><small>baú ${num(v.capacidade_m3)} m³</small></button>`).join("");
+  // começa nas regras de hoje (primeiro conjunto), no cenário que atende tudo com menos hora extra
+  cen=lista.filter(c=>D.semanas[c].conjunto===D.conjuntos[0]&&D.semanas[c].resumo.bairros_fora.length===0).sort((a,b)=>D.semanas[a].resumo.hora_extra_h-D.semanas[b].resumo.hora_extra_h)[0]||lista[0];
   const J=D.jornada;
   $("ajuda").innerHTML=[
     `<b>Almoço às ${esc(J.almoco_fixo)}:</b> as equipes param todas no mesmo horário. <b>Em janela:</b> o almoço começa entre ${esc(J.almoco_janela)} e ${esc(J.almoco_janela_fim)}, quando a viagem da manhã termina.`,
     `<b>Hora extra — não:</b> os caminhões voltam até as ${esc(J.fim)} e os bairros que não cabem ficam sem coleta na semana. <b>Sim:</b> todos os bairros são atendidos, mesmo passando das ${esc(J.fim)}.`,
     `<b>Regra dos vizinhos:</b> cada bairro de uma viagem tem que estar entre os bairros mais próximos de outro bairro da mesma viagem, para não juntar bairros distantes. <b>Não:</b> sem essa exigência.`,
+    `<b>Sexta do caminhão 1 — como no cartaz:</b> nesse dia ele atende só Carneirinhos e as empresas. <b>Livre:</b> ele pode atender qualquer bairro.`,
+    `<b>Caminhões:</b> com 3, entra um caminhão a mais, igual ao caminhão 1. <b>Sábado:</b> a coleta também acontece no sábado, só de manhã ou o dia inteiro.`,
+    `Nem toda combinação foi calculada: ao escolher uma opção, a página abre o cenário mais parecido que existe.`,
     `Em cada cenário aparece a melhor semana entre todas as rodadas do GA e da DE.`
   ].map(t=>`<li>${t}</li>`).join("");
   iniciarMapa();
@@ -297,7 +299,9 @@ function seletor(){
 function trocar(k,v){
   const P=D.semanas[cen].partes;
   const lista=cenarios().filter(c=>String(D.semanas[c].partes[k])===v);
-  cen=lista.find(c=>Object.keys(P).every(x=>x===k||String(D.semanas[c].partes[x])===String(P[x])))||lista[0];
+  // se a combinação exata não existe, vai para a que tem mais opções iguais
+  const iguais=c=>Object.keys(P).filter(x=>String(D.semanas[c].partes[x])===String(P[x])).length;
+  cen=lista.sort((a,b)=>iguais(b)-iguais(a))[0];
   modo="proposta";ir();
 }
 
@@ -399,8 +403,8 @@ function lerHash(){
   const [s1,d1,c1]=decodeURIComponent(location.hash.slice(1)).split("__");
   if(s1==="atual")modo="atual";
   else if(D.semanas[s1]){modo="proposta";cen=s1}
-  if(D.dias.includes(d1))dia=d1;
-  if(D.caminhoes[c1])cam=c1;
+  if(d1)dia=d1;
+  if(c1)cam=c1;
   mostrar();
 }
 function ir(){const h="#"+[chave(),dia,cam].join("__");if(location.hash!==h)location.hash=h;else mostrar()}
@@ -414,7 +418,14 @@ async function trajetos(k){
 let vez=0;
 function mostrar(){
   document.body.dataset.t=cam;
-  const k=chave(),S=D.semanas[k],d=S.dias[`${cam}_${dia}`],titulo=modo==="atual"?"Rota atual":"Rota proposta";
+  const k=chave(),S=D.semanas[k],titulo=modo==="atual"?"Rota atual":"Rota proposta";
+  // dias e caminhões mudam com o cenário (sábado, 3º caminhão)
+  if(!S.dias_semana.includes(dia))dia=S.dias_semana[0];
+  if(!S.caminhoes.includes(cam))cam=S.caminhoes[0];
+  document.body.dataset.t=cam;
+  const d=S.dias[`${cam}_${dia}`];
+  $("days").innerHTML=S.dias_semana.map(d=>`<button data-d="${esc(d)}" style="--dc:var(--d-${esc(d)})" aria-label="${esc(DIAS[d]?.[1]||d)}">${esc(DIAS[d]?.[0]||d)}</button>`).join("");
+  $("trucks").innerHTML=S.caminhoes.map(c=>`<button class="trk" data-c="${esc(c)}"><b>${esc(nomeCam(c))}</b><small>baú ${num(D.caminhoes[c].capacidade_m3)} m³</small></button>`).join("");
   for(const b of $("semanas").children)b.setAttribute("aria-pressed",b.dataset.s===modo);
   seletor();todos();
   for(const b of $("days").children)b.setAttribute("aria-pressed",b.dataset.d===dia);
@@ -449,10 +460,11 @@ function mostrar(){
 
 function semana(S,titulo){
   $("weekTitle").textContent=`Semana · ${titulo.toLowerCase()}`;
-  let h=`<div></div>`+D.dias.map(d=>`<div class="h" style="--dc:var(--d-${esc(d)})">${esc(DIAS[d]?.[0]||d)}</div>`).join("");
-  for(const c of Object.keys(D.caminhoes)){
+  $("week").style.setProperty("--nd",S.dias_semana.length);
+  let h=`<div></div>`+S.dias_semana.map(d=>`<div class="h" style="--dc:var(--d-${esc(d)})">${esc(DIAS[d]?.[0]||d)}</div>`).join("");
+  for(const c of S.caminhoes){
     h+=`<div class="rl">${esc(nomeCam(c).replace("Caminhão","Cam."))}</div>`;
-    for(const d of D.dias){const x=S.dias[`${c}_${d}`],on=d===dia&&c===cam;
+    for(const d of S.dias_semana){const x=S.dias[`${c}_${d}`],on=d===dia&&c===cam;
       if(!x){h+=`<button class="cell empty" style="--cc:var(--${c})" data-d="${d}" data-c="${c}" aria-current="${on}"><strong>—</strong><span>sem coleta</span></button>`;continue}
       const late=x.hora_extra_min>0;
       h+=`<button class="cell ${late?"late":""}" style="--cc:var(--${c})" data-d="${d}" data-c="${c}" aria-current="${on}" aria-label="${esc(DIAS[d]?.[1]||d)}, ${esc(nomeCam(c))}, termina ${esc(x.termino)}"><strong>${hora(x.termino)}</strong><span>${x.bairros} bairros${late?" · +"+num(x.hora_extra_min/60)+" h":""}</span></button>`}}
