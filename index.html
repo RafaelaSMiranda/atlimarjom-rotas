@@ -129,6 +129,8 @@ h2{text-transform:uppercase;letter-spacing:.01em}
 @media(max-width:600px){.marca h1{font-size:28px}.id img{width:96px}.id{gap:12px}.dias button{min-width:0;flex:1;padding:0 6px}}
 .cenario{margin-top:22px;display:grid;gap:10px}
 .grupos{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end}
+.grupo.modelo{flex-basis:100%}
+.grupo.modelo .seg button{font:700 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:48px;padding:0 20px}
 .grupo span{display:block;font-size:14px;margin-bottom:5px;opacity:.9}
 .grupo .seg{border-color:rgba(255,255,255,.45)}
 .grupo .seg button{color:#fff;font-size:16px;padding:0 14px}
@@ -262,13 +264,17 @@ const minutos=h=>{h=String(h);return +h.slice(0,2)*60+ +h.slice(3,5)+(h.endsWith
 
 let D,modo="proposta",cen=null,dia="seg",cam="c1",map,camada,ruas=null,ruasLigadas=false,linhaRuas=null,animacao=null;
 const TRAJ={};   // trajetos já carregados, por semana
-const chave=()=>modo==="atual"?"atual":cen;
-const cenarios=()=>Object.keys(D.semanas).filter(k=>k!=="atual");
+// as semanas propostas têm as partes do cenário; as da rota atual não têm.
+// Há uma rota atual para cada tempo de coleta: vale a do cenário escolhido
+const chave=()=>modo==="atual"?D.semanas[cen].atual:cen;
+const cenarios=()=>Object.keys(D.semanas).filter(k=>D.semanas[k].partes);
+const atuais=()=>Object.keys(D.semanas).filter(k=>!D.semanas[k].partes);
 
 // variações do cenário: rótulo do grupo, das opções e a frase usada quando não varia
 function dimensoes(){
   const J=D.jornada;
   return [
+    ["tempo","Modelo",{medido:"Medido no caminhão",intermediario:"Calibrado",calculado:"Original"},{medido:"tempo de coleta medido no caminhão",intermediario:"modelo calibrado",calculado:"modelo original"}],
     ["almoco","Almoço",{fixo:"Às "+J.almoco_fixo,janela:"Em janela"},{fixo:"almoço às "+J.almoco_fixo,janela:"almoço em janela"}],
     ["extra","Hora extra",{sem:"Não",com:"Sim"},{sem:"sem hora extra",com:"com hora extra"}],
     ["n_vizinhos","Regra dos vizinhos",{"0":"Não"},{"0":"sem regra dos vizinhos"}],
@@ -279,16 +285,32 @@ function dimensoes(){
 }
 const rotulo=(k,v,r)=>r[v]??(k==="n_vizinhos"?v+" vizinhos":k==="caminhoes"?v+" caminhões":String(v));
 const frase=(k,v,f)=>f[v]??(k==="n_vizinhos"?"regra dos "+v+" vizinhos":k==="caminhoes"?v+" caminhões":String(v));
-const ORDEM={almoco:["fixo","janela"],extra:["sem","com"],sexta:["fixa","livre"],sabado:["nao","manha","inteiro"]};
+const ORDEM={tempo:["medido","intermediario","calculado"],almoco:["fixo","janela"],extra:["sem","com"],sexta:["fixa","livre"],sabado:["nao","manha","inteiro"]};
+// frase do tempo de coleta na nota do fim da página
+const NOTA_TEMPO={medido:"medido no caminhão (tacógrafo de julho e agosto de 2026)",intermediario:"do modelo calibrado pelo tacógrafo do caminhão (o tempo calculado multiplicado por 0,75)",calculado:"do modelo original, calculado pelo comprimento das ruas"};
 const valores=k=>[...new Set(cenarios().map(c=>String(D.semanas[c].partes[k])))].sort((a,b)=>ORDEM[k]?ORDEM[k].indexOf(a)-ORDEM[k].indexOf(b):a-b);
 
 function pronto(dados,dadosRuas){
   D=dados;ruas=dadosRuas;
   const lista=cenarios();
-  // começa nas regras de hoje (primeiro conjunto), no cenário que atende tudo com menos hora extra
-  cen=lista.filter(c=>D.semanas[c].conjunto===D.conjuntos[0]&&D.semanas[c].resumo.bairros_fora.length===0).sort((a,b)=>D.semanas[a].resumo.hora_extra_h-D.semanas[b].resumo.hora_extra_h)[0]||lista[0];
+  // começa no primeiro conjunto, no cenário que atende tudo com menos hora extra;
+  // no empate, primeiro o que não usa hora extra e depois o de menos estrada
+  const ordem=c=>{const S=D.semanas[c];return [S.resumo.hora_extra_h,S.partes.extra==="com"?1:0,S.resumo.estrada_min]};
+  cen=lista.filter(c=>D.semanas[c].conjunto===D.conjuntos[0]&&D.semanas[c].resumo.bairros_fora.length===0).sort((a,b)=>{const x=ordem(a),y=ordem(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]})[0]||lista[0];
   const J=D.jornada;
-  $("ajuda").innerHTML=[
+  // alfa do tempo medido e do intermediário (número que multiplica o tempo de coleta de cada bairro)
+  const medida=lista.map(c=>D.semanas[c]).find(S=>S.partes.tempo==="medido");
+  const inter=lista.map(c=>D.semanas[c]).find(S=>S.partes.tempo==="intermediario");
+  const sobreTempo=medida?[
+    `<b>Tempo de coleta — medido no caminhão:</b> o tacógrafo do caminhão 2, de julho e agosto de 2026, mostrou que a semana dele leva cerca de 31 horas de trabalho. A conta inicial dava 44 horas para os mesmos bairros, com quase a mesma distância. Por isso o tempo de coleta de cada bairro foi multiplicado por ${num(medida.alfa,2)}.`+
+    (inter?` <b>Intermediário:</b> o tempo de coleta multiplicado por ${num(inter.alfa,2)}. Fica entre o medido e o calculado e é perto do que o mesmo tacógrafo mostra só de 27 de julho a 31 de agosto (0,74), quando o trabalho do caminhão levou mais tempo. É o valor usado na pesquisa enquanto a coleta não é medida por GPS.`:"")+
+    ` <b>Calculado:</b> a conta inicial, mais lenta. Serve de margem para o caso de o caminhão passar com mais calma em todas as ruas.`,
+    `Com o tempo medido tudo cabe na semana com 2 caminhões`+(inter?`; com o intermediário também, com o almoço em janela ou passando poucos minutos das ${esc(J.fim)}`:"")+`. Por isso a sexta livre, o sábado e o terceiro caminhão só aparecem com o tempo calculado.`
+  ]:inter?[
+    `<b>Modelo — calibrado:</b> o tempo de coleta de cada bairro foi ajustado pelo que o tacógrafo do caminhão 2 registrou em julho e agosto de 2026: é o tempo do modelo original multiplicado por ${num(inter.alfa,2)}. A rota atual também é recalculada com esse tempo, para a comparação ser justa. <b>Original:</b> a conta inicial, pelo comprimento das ruas, mais lenta. Serve de margem para o caso de o caminhão passar com mais calma em todas as ruas.`,
+    `A sexta livre, o sábado e o terceiro caminhão só foram calculados no modelo original.`
+  ]:[];
+  $("ajuda").innerHTML=sobreTempo.concat([
     `<b>Almoço às ${esc(J.almoco_fixo)}:</b> as equipes param todas no mesmo horário. <b>Em janela:</b> o almoço começa entre ${esc(J.almoco_janela)} e ${esc(J.almoco_janela_fim)}, quando a viagem da manhã termina.`,
     `<b>Hora extra — não:</b> os caminhões voltam até as ${esc(J.fim)} e os bairros que não cabem ficam sem coleta na semana. <b>Sim:</b> todos os bairros são atendidos, mesmo passando das ${esc(J.fim)}.`,
     `<b>Regra dos vizinhos:</b> cada bairro de uma viagem tem que estar entre os bairros mais próximos de outro bairro da mesma viagem, para não juntar bairros distantes. <b>Não:</b> sem essa exigência.`,
@@ -296,7 +318,7 @@ function pronto(dados,dadosRuas){
     `<b>Caminhões:</b> com 3, entra um caminhão a mais, igual ao caminhão 1. <b>Sábado:</b> a coleta também acontece no sábado, só de manhã ou o dia inteiro.`,
     `Nem toda combinação foi calculada: ao escolher uma opção, a página abre o cenário mais parecido que existe.`,
     `Em cada cenário aparece a melhor semana entre todas as rodadas do GA e da DE.`
-  ].map(t=>`<li>${t}</li>`).join("");
+  ]).map(t=>`<li>${t}</li>`).join("");
   iniciarMapa();
   lerHash();
 }
@@ -305,8 +327,8 @@ function seletor(){
   const P=D.semanas[cen].partes,grupos=[],fixos=[];
   for(const [k,t,r,f] of dimensoes()){
     const vs=valores(k);
-    if(vs.length>1)grupos.push(`<div class="grupo"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}" ${modo==="atual"?'aria-disabled="true"':""}>`+
-      vs.map(v=>`<button data-k="${esc(k)}" data-v="${esc(v)}" aria-pressed="${modo!=="atual"&&String(P[k])===v}">${esc(rotulo(k,v,r))}</button>`).join("")+`</div></div>`);
+    if(vs.length>1)grupos.push(`<div class="grupo ${k==="tempo"?"modelo":""}"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}" ${modo==="atual"&&k!=="tempo"?'aria-disabled="true"':""}>`+
+      vs.map(v=>`<button data-k="${esc(k)}" data-v="${esc(v)}" aria-pressed="${(modo!=="atual"||k==="tempo")&&String(P[k])===v}">${esc(rotulo(k,v,r))}</button>`).join("")+`</div></div>`);
     else if(vs[0]!=="undefined"&&vs[0]!=="null"&&k!=="bairros")fixos.push(frase(k,vs[0],f));
   }
   $("grupos").innerHTML=grupos.join("");
@@ -314,18 +336,24 @@ function seletor(){
   $("fixos").textContent=(fixos.length?"Em todos os cenários: "+fixos.join(" · ")+". ":"")+`Melhor de ${S.rodadas} rodadas: ${S.algoritmo.toUpperCase()}, semente ${S.semente}.`;
 }
 
-// escolhe o cenário com a opção clicada, mantendo as outras opções
-function trocar(k,v){
+// cenário com a opção pedida que mais se parece com o que está na tela
+function parecido(k,v){
   const P=D.semanas[cen].partes;
   const lista=cenarios().filter(c=>String(D.semanas[c].partes[k])===v);
   // se a combinação exata não existe, vai para a que tem mais opções iguais
   const iguais=c=>Object.keys(P).filter(x=>String(D.semanas[c].partes[x])===String(P[x])).length;
-  cen=lista.sort((a,b)=>iguais(b)-iguais(a))[0];
-  modo="proposta";ir();
+  return lista.sort((a,b)=>iguais(b)-iguais(a))[0];
+}
+// escolhe o cenário com a opção clicada, mantendo as outras opções.
+// Trocar o tempo de coleta não tira a rota atual da tela
+function trocar(k,v){
+  cen=parecido(k,v);
+  if(k!=="tempo")modo="proposta";
+  ir();
 }
 
 function comparar(){
-  const P=D.semanas[cen].resumo,A=D.semanas.atual.resumo,n=Object.keys(D.bairros).length;
+  const P=D.semanas[cen].resumo,A=D.semanas[D.semanas[cen].atual].resumo,n=Object.keys(D.bairros).length;
   const dif=A.hora_extra_h-P.hora_extra_h;
   const medP=P.dias_depois_do_fim?P.hora_extra_h/P.dias_depois_do_fim:0,medA=A.dias_depois_do_fim?A.hora_extra_h/A.dias_depois_do_fim:0;
   if(P.bairros===n)$("finding").textContent=`Este cenário atende todos os ${n} bairros com ${num(Math.abs(dif))} h ${dif>=0?"a menos":"a mais"} de hora extra por semana que a rota atual.`;
@@ -349,12 +377,15 @@ function comparar(){
 }
 
 function todos(){
-  const n=Object.keys(D.bairros).length,A=D.semanas.atual.resumo,dims=dimensoes().filter(([k])=>valores(k).length>1);
+  const n=Object.keys(D.bairros).length,dims=dimensoes().filter(([k])=>valores(k).length>1);
   let h=`<thead><tr>${dims.map(([k,t])=>`<th>${esc(t)}</th>`).join("")}<th>Bairros atendidos</th><th>Material</th><th>Hora extra</th><th>Pior dia</th><th>Dias com hora extra</th><th>Estrada</th><th>Melhor rodada</th></tr></thead><tbody>`;
-  const linha=(k,S,rot)=>{const r=S.resumo,on=(k==="atual"&&modo==="atual")||(k===cen&&modo!=="atual");
-    return `<tr data-s="${esc(k)}" class="${on?"sel":""} ${k==="atual"?"atual":""}">${rot}<td class="${r.bairros<n?"ruim":""}">${r.bairros} de ${n}</td><td>${num(100*r.cobertura_m3/r.demanda_m3)}%</td><td class="${k!=="atual"&&r.bairros===n&&r.hora_extra_h<A.hora_extra_h?"bom":""}">${num(r.hora_extra_h)} h</td><td>${num(r.pior_dia_h)} h</td><td>${r.dias_depois_do_fim} de ${r.caminhao_dias}</td><td>${r.estrada_min} min</td><td>${k==="atual"?"cartaz":esc(S.algoritmo.toUpperCase())+" · semente "+S.semente}</td></tr>`};
+  const linha=(k,S,rot)=>{const r=S.resumo,on=k===chave(),A=D.semanas[S.atual||k].resumo;
+    return `<tr data-s="${esc(k)}" class="${on?"sel":""} ${S.partes?"":"atual"}">${rot}<td class="${r.bairros<n?"ruim":""}">${r.bairros} de ${n}</td><td>${num(100*r.cobertura_m3/r.demanda_m3)}%</td><td class="${S.partes&&r.bairros===n&&r.hora_extra_h<A.hora_extra_h?"bom":""}">${num(r.hora_extra_h)} h</td><td>${num(r.pior_dia_h)} h</td><td>${r.dias_depois_do_fim} de ${r.caminhao_dias}</td><td>${r.estrada_min} min</td><td>${S.partes?esc(S.algoritmo.toUpperCase())+" · semente "+S.semente:"cartaz"}</td></tr>`};
   for(const c of cenarios()){const S=D.semanas[c];h+=linha(c,S,dims.map(([k,t,r])=>`<td>${esc(rotulo(k,String(S.partes[k]),r))}</td>`).join(""))}
-  h+=linha("atual",D.semanas.atual,`<td>Rota atual</td>`+"<td></td>".repeat(dims.length-1));
+  // uma linha da rota atual para cada tempo de coleta
+  const temTempo=dims.length>0&&dims[0][0]==="tempo";
+  for(const k of atuais()){const S=D.semanas[k];
+    h+=linha(k,S,dims.map(([d,t,r],i)=>`<td>${d==="tempo"?esc(rotulo(d,S.tempo,r)):i===(temTempo?1:0)?"Rota atual":""}</td>`).join(""))}
   $("todos").innerHTML=h+"</tbody>";
 }
 
@@ -420,8 +451,8 @@ function desenhar(d,pontos,fora){
 function lerHash(){
   // #<cenário ou atual>__<dia>__<caminhão>
   const [s1,d1,c1]=decodeURIComponent(location.hash.slice(1)).split("__");
-  if(s1==="atual")modo="atual";
-  else if(D.semanas[s1]){modo="proposta";cen=s1}
+  if(D.semanas[s1]&&D.semanas[s1].partes){modo="proposta";cen=s1}
+  else if(D.semanas[s1]){modo="atual";if(D.semanas[cen].atual!==s1)cen=parecido("tempo",D.semanas[s1].tempo)}
   if(d1)dia=d1;
   if(c1)cam=c1;
   mostrar();
@@ -493,7 +524,7 @@ function mostrar(){
   const minha=++vez;
   trajetos(k).then(T=>{if(minha===vez)desenhar(d,d?T[`${cam}_${dia}`]:null,S.resumo.bairros_fora)});
   const desc=modo==="atual"?"cartaz da cooperativa; a ordem dos bairros em cada dia é a mais curta encontrada":`melhor semana do cenário escolhido (${S.algoritmo.toUpperCase()}, semente ${S.semente}, entre ${S.rodadas} rodadas)`;
-  $("nota").textContent=`${titulo}: ${desc}.`+(S.resumo.bairros_fora.length?` Sem coleta nesta semana: ${S.resumo.bairros_fora.join(", ")}.`:"")+` Jornada ${D.jornada.inicio}–${D.jornada.fim}, descarga de ${D.jornada.descarga_min} min por viagem, hora extra só acima de ${D.jornada.tolerancia_min} min. Horários previstos pelo modelo; o tempo real pode variar.`;
+  $("nota").textContent=`${titulo}: ${desc}.`+(S.resumo.bairros_fora.length?` Sem coleta nesta semana: ${S.resumo.bairros_fora.join(", ")}.`:"")+` Tempo de coleta ${NOTA_TEMPO[S.partes?S.partes.tempo:S.tempo]||NOTA_TEMPO.calculado}.`+` Jornada ${D.jornada.inicio}–${D.jornada.fim}, descarga de ${D.jornada.descarga_min} min por viagem, hora extra só acima de ${D.jornada.tolerancia_min} min. Horários previstos pelo modelo; o tempo real pode variar.`;
 }
 
 function semana(S,titulo){
@@ -513,7 +544,7 @@ $("semanas").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("bairro").addEventListener("input",buscar);
 $("achados").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dia=b.dataset.d;cam=b.dataset.c;ir();$("map").scrollIntoView({behavior:"smooth",block:"center"})});
 $("grupos").addEventListener("click",e=>{const b=e.target.closest("button");if(b)trocar(b.dataset.k,b.dataset.v)});
-$("todos").addEventListener("click",e=>{const t=e.target.closest("tr[data-s]");if(!t)return;if(t.dataset.s==="atual")modo="atual";else{modo="proposta";cen=t.dataset.s}ir()});
+$("todos").addEventListener("click",e=>{const t=e.target.closest("tr[data-s]");if(!t)return;const s=t.dataset.s;if(D.semanas[s].partes){modo="proposta";cen=s}else{modo="atual";if(D.semanas[cen].atual!==s)cen=parecido("tempo",D.semanas[s].tempo)}ir()});
 $("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){dia=b.dataset.d;ir()}});
 $("trucks").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cam=b.dataset.c;ir()}});
 $("week").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b){dia=b.dataset.d;cam=b.dataset.c;ir()}});
