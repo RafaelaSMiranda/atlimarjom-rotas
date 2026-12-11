@@ -39,7 +39,7 @@ section{scroll-margin-top:12px}
 .sec>p.expl{margin:0 0 12px;color:var(--soft);max-width:75ch}
 button{font-family:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;max-width:100%}
 .seg button{font:600 16px/1 Barlow,sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -53,19 +53,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 /* cabeçalho verde do cartaz */
 .marca{background:var(--verde);color:#fff;padding:clamp(18px,3vw,32px) max(4vw,16px) clamp(22px,3vw,36px)}
 .marca .sub{margin:4px 0 0;opacity:.92}
-.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+.top{display:flex;gap:14px 32px;align-items:flex-start;justify-content:space-between}
 .id{display:flex;align-items:center;gap:16px}
 .id img{width:150px;height:auto;flex:none}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* controles da página (visão e tema): menores, no canto, para não competir com a escolha da rota */
+.acoes{display:flex;gap:8px;align-items:center;flex:none}
 .marca .seg{border-color:rgba(255,255,255,.45)}
 .marca .seg button{color:#fff}
 .marca .seg button+button{border-color:rgba(255,255,255,.45)}
 .marca .seg button[aria-pressed=true]{background:#fff;color:#1a7134}
 .marca .seg[aria-disabled=true]{opacity:.55}
-.tema{display:inline-flex;align-items:center;gap:8px;font:600 16px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+.marca #visoes{border-color:rgba(255,255,255,.3);border-radius:999px}
+.marca #visoes button{font-size:14px;min-height:36px;padding:0 14px;border:0}
+.marca #visoes button[aria-pressed=false]{opacity:.8}
+.marca #visoes button[aria-pressed=false]:hover{opacity:1;background:rgba(255,255,255,.1)}
+.tema{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.tema:hover{background:rgba(255,255,255,.1)}
+.tema span{display:none}
 .tema svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.tema .lua,:root[data-escuro] .tema .sol{display:none}
-:root[data-escuro] .tema .lua{display:inline}
+/* o ícone mostra o tema para onde o botão leva: lua no claro, sol no escuro */
+.tema .sol,:root[data-escuro] .tema .lua{display:none}
+:root[data-escuro] .tema .sol{display:inline}
 .linha2{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
 #semanas button{font:700 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:50px;padding:0 22px}
 .resumo-cen{margin:0;font-size:15px;opacity:.95;max-width:60ch}
@@ -108,15 +116,23 @@ table.cmp{width:100%;border-collapse:collapse;font-size:16px}
 .gf-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 5.4em;gap:10px;align-items:center;width:100%;min-height:36px;padding:3px 8px;border:0;background:transparent;color:var(--ink);font:15px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer;border-radius:6px}
 .gf-row:hover{background:var(--panel)}
 .gf-row.sel{background:var(--panel);box-shadow:inset 4px 0 0 var(--good);font-weight:600}
-.gf-bar{position:relative;height:14px;background:var(--line);border-radius:3px}
-.gf-bar i{display:block;height:100%;border-radius:3px;background:var(--soft)}
-.gf-bar i.bom{background:var(--good)}
-.gf-bar i.ruim{background:var(--warn)}
-.gf-bar::after{content:"";position:absolute;top:-5px;bottom:-5px;left:var(--ref);width:2px;background:var(--ink)}
+/* barras a partir da rota atual (linha preta no meio): para a esquerda é menos que hoje, para a direita é mais */
+.gf-bar{position:relative;height:14px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px}
+.gf-bar i{position:absolute;top:0;bottom:0;background:var(--soft)}
+.gf-bar i.bom{right:50%;background:var(--good);border-radius:3px 0 0 3px}
+.gf-bar i.ruim{left:50%;background:var(--warn);border-radius:0 3px 3px 0}
+.gf-bar::after{content:"";position:absolute;top:-5px;bottom:-5px;left:50%;width:2px;margin-left:-1px;background:var(--ink)}
 .gf-val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.gf-val small{display:block;color:var(--warn);font-size:12px;font-weight:600}
+.gf-val small{display:block;color:var(--soft);font-size:12px;font-weight:600}
+.gf-val small.bom{color:var(--good)}
+.gf-val small.ruim,.gf-val small.fora{color:var(--warn)}
+/* cenários que deixam bairros sem coleta: apagados e listrados, para não parecerem tão bons quanto os completos */
+.gf-row.incompleto .gf-rot{color:var(--soft)}
+.gf-row.incompleto .gf-bar i{background:repeating-linear-gradient(45deg,var(--soft) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--soft)}
+.gf-sep{margin:10px 8px 4px;font-size:13px;font-weight:600;color:var(--warn)}
 .gf-atual{border-top:1px solid var(--line);border-radius:0 0 6px 6px;margin-top:4px}
-.gf-atual .gf-bar i{background:var(--ink)}
+.gf-eixo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 5.4em;gap:10px;padding:0 8px 4px;font-size:12px;color:var(--soft)}
+.gf-eixo>span:nth-child(2){display:flex;justify-content:space-between}
 details.tab{margin-top:16px}
 details.tab summary{cursor:pointer;font-weight:600;min-height:36px}
 table.todos{width:100%;border-collapse:collapse;font-size:15px}
@@ -134,8 +150,10 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 .painel{padding-bottom:4px}
 #erro{display:none;padding:14px;border:1px solid var(--warn);border-radius:10px;color:var(--warn);margin-bottom:16px}
 .busca{margin-bottom:22px;max-width:680px}
-.busca label{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:8px}
-.busca input{width:100%;font:16px Barlow,sans-serif;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.busca label{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.campo{position:relative}
+.campo svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;font:16px Barlow,sans-serif;min-height:50px;padding:0 14px 0 44px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 .busca input:focus{outline:none;border-color:var(--good)}
 #achados{list-style:none;margin:8px 0 0;padding:0}
 #achados li{border-bottom:1px solid var(--line)}
@@ -148,10 +166,10 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 #achados .nada{padding:10px 4px;color:var(--soft)}
 .controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .dias{display:flex;flex-wrap:wrap;gap:6px}
-.dias button{font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;min-height:44px;min-width:58px;padding:0 14px;border:0;border-radius:8px;cursor:pointer;background:color-mix(in srgb,var(--dc) 18%,var(--bg));color:var(--ink)}
+.dias button{font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;min-height:44px;min-width:58px;padding:0 14px;border:0;border-radius:12px;cursor:pointer;background:color-mix(in srgb,var(--dc) 18%,var(--bg));color:var(--ink)}
 .dias button[aria-pressed=true]{background:var(--dc);color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--dc)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
-.stat{background:var(--bg);padding:10px 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 16px}
 .stat span{display:block;color:var(--soft);font-size:14px}
 .stat strong{font:700 30px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .stat small{font:600 12px Barlow,sans-serif;color:var(--warn);display:block}
@@ -159,7 +177,7 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 /* mapa, relógio e folha */
 main.band{padding-top:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
-.mapcard{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.mapcard{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
 .mapbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
 .mapbar .seg button{min-height:40px;font-size:15px;padding:0 14px}
 .tog{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
@@ -201,7 +219,7 @@ main.band{padding-top:14px}
 :root[data-escuro] .leaflet-control-attribution,:root[data-escuro] .leaflet-bar a{background:#1c2723;color:#e6ecea}
 ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .sheet li{border-bottom:1px solid var(--line)}
-.sheet .row{display:grid;grid-template-columns:4.4em 2.2em minmax(0,1fr);gap:10px;padding:9px 6px;align-items:start;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0}
+.sheet .row{display:grid;grid-template-columns:4.4em 2.2em minmax(0,1fr);gap:10px;padding:9px 6px;border-radius:8px;align-items:start;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0}
 .sheet button.row{cursor:pointer}
 .sheet button.row:hover{background:var(--panel)}
 .sheet .row.agora{background:color-mix(in srgb,var(--c) 13%,var(--bg))}
@@ -214,8 +232,8 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .sheet small{display:block;color:var(--soft);font-size:14px}
 .sheet time small{font:600 12px Barlow,sans-serif;color:var(--warn)}
 .sheet li.late time{color:var(--warn)}
-.actions{margin-top:16px;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;background:var(--c);color:var(--bg);text-decoration:none}
+.actions{margin-top:16px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;background:var(--c);color:var(--bg);text-decoration:none}
 .actions p{margin:8px 0 0;font-size:14px;color:var(--soft)}
 
 /* o dia, hora a hora */
@@ -229,8 +247,8 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .tl-eixo span{position:absolute;top:2px;transform:translateX(-50%);font:600 13px Barlow,sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
 .tl-eixo span.fimj{color:var(--warn)}
 .tl-zona{position:absolute;top:26px;bottom:0;right:0;background:color-mix(in srgb,var(--warn) 13%,transparent);border-left:2px solid var(--warn);pointer-events:none}
-.tl-faixa{position:relative;height:36px;margin:0 0 8px;background:var(--panel);border-radius:6px;overflow:hidden}
-.bk{position:absolute;top:0;bottom:0;display:grid;place-items:center;font:700 14px/1 "Barlow Condensed",sans-serif;color:var(--bg);overflow:hidden;box-shadow:inset -1px 0 0 var(--bg)}
+.tl-faixa{position:relative;height:36px;margin:0 0 8px;background:var(--panel);border-radius:8px;overflow:hidden}
+.bk{position:absolute;top:0;bottom:0;display:grid;place-items:center;font:700 14px/1 "Barlow Condensed",sans-serif;color:var(--bg);overflow:hidden;border-radius:5px;box-shadow:inset -1px 0 0 var(--bg)}
 .bk.coleta{background:var(--cc)}
 .bk.estrada{top:16px;bottom:16px;background:var(--soft);box-shadow:none;pointer-events:none}
 .bk.descarga{background:var(--ink)}
@@ -246,7 +264,7 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .cz-cam{margin-top:14px}
 .cz-pill{display:inline-block;background:var(--cc);color:var(--bg);font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:8px}
 .cz-dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.cz-dia{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cz-dia{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .cz-dia[aria-current=true]{box-shadow:0 0 0 3px var(--dc)}
 .cz-h{font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--dc);border:0;min-height:38px;padding:0 12px;text-align:left;cursor:pointer;width:100%}
 .cz-dia ol{list-style:none;margin:0;padding:6px;flex:1}
@@ -260,7 +278,7 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rolagem{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.rolagem{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:14px}
 table.muda{width:100%;border-collapse:collapse;font-size:15px}
 .muda th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;font-size:14px;color:var(--soft);padding:8px 10px;z-index:1}
 .muda td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
@@ -274,15 +292,49 @@ table.muda{width:100%;border-collapse:collapse;font-size:15px}
 .rodape .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .rodape p{margin:0;font-size:14px;opacity:.92}
 
+/* cabeçalho e rodapé com o canto arredondado, para a faixa verde não cortar a página em linha reta */
+header.marca{border-radius:0 0 28px 28px}
+.rodape{border-radius:28px 28px 0 0}
+.leaflet-bar{border:0!important;border-radius:12px!important;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25)!important}
+.leaflet-bar a{width:36px!important;height:36px!important;line-height:36px!important}
+
+/* movimento: trocas suaves, sem nada que pisque. Quem pede menos movimento no aparelho fica sem ele */
+.gf-bar i.bom{transform-origin:right}
+.gf-bar i.ruim{transform-origin:left}
+@keyframes pulso{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 55%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+@keyframes cresce{from{transform:scaleX(0)}}
+body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando main{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  button,.btn,.busca input,.muda tbody tr,.todos tbody tr{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease,transform .12s ease}
+  .seg button:active,.dias button:active,.chips button:active,.play:active,.vel:active,.tog:active,.tema:active,.btn:active,.cz-h:active{transform:scale(.96)}
+  header .wrap>:not(.top),.painel,main{transition:opacity .45s ease}
+  .pin{transition:transform .18s ease,box-shadow .18s ease}
+  .pin.foco{animation:pulso .9s ease-out 1}
+  .gf.anima .gf-bar i{animation:cresce .5s cubic-bezier(.2,.7,.2,1) both}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+}
+
+/* no computador o mapa acompanha a folha do motorista enquanto ela rola,
+   com altura que cabe na tela junto com a barra, o relógio e a legenda */
+@media(min-width:901px){
+  .mapcard{position:sticky;top:12px}
+  #map{height:clamp(300px,calc(100vh - 290px),520px)}
+}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#map{height:420px}}
+/* tela estreita: os controles da página viram uma barrinha acima do título */
+@media(max-width:760px){
+  .top{flex-wrap:wrap}
+  .acoes{order:-1;width:100%;justify-content:flex-end}
+}
 @media(max-width:600px){
   .id img{width:96px}.id{gap:12px}
-  .tema span{display:none}
+  header.marca{border-radius:0 0 20px 20px}.rodape{border-radius:20px 20px 0 0}
   .seg button{padding:0 12px}#semanas button{padding:0 14px;font-size:18px}
   .trk small{display:none}
   .dias button{min-width:0;flex:1;padding:0 6px}
   .cmp th,.cmp td{padding:7px 4px;font-size:14px;white-space:normal}.cmp th:first-child,.cmp td:first-child{width:36%}.cmp .det,.cmp td small{display:block}
-  .gf-row{grid-template-columns:minmax(0,1fr) 5.2em}.gf-rot{grid-column:1/-1}
+  .gf-row,.gf-eixo{grid-template-columns:minmax(0,1fr) 5.2em}.gf-rot{grid-column:1/-1}.gf-eixo>span:first-child{display:none}
   .player{grid-template-columns:auto minmax(0,1fr) auto}.vel{grid-column:3;grid-row:1}#tempo{grid-column:1/-1;grid-row:2}
   .placar{grid-template-columns:repeat(2,minmax(0,1fr))}.placar div:last-child{grid-column:1/-1}
   .muda{font-size:14px}.muda th,.muda td{padding:7px 6px}.muda .tag{display:none}
@@ -290,7 +342,7 @@ table.muda{width:100%;border-collapse:collapse;font-size:15px}
 }
 </style>
 </head>
-<body data-visao="coop">
+<body data-visao="coop" class="carregando">
 <header class="marca"><div class="wrap">
   <div class="top">
     <div class="id">
@@ -355,7 +407,7 @@ table.muda{width:100%;border-collapse:collapse;font-size:15px}
   </section>
   <section class="busca" aria-label="Busca por bairro">
     <label for="bairro">Quando passa no meu bairro?</label>
-    <input id="bairro" type="search" placeholder="Digite o nome do bairro" autocomplete="off" spellcheck="false">
+    <div class="campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bairro" type="search" placeholder="Digite o nome do bairro" autocomplete="off" spellcheck="false"></div>
     <ul id="achados" aria-live="polite"></ul>
   </section>
   <div class="controls">
@@ -440,13 +492,21 @@ const minutos=h=>{h=String(h);return +h.slice(0,2)*60+ +h.slice(3,5)+(h.endsWith
 const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const semAcento=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const estreito=()=>matchMedia("(max-width:900px)").matches;
+const calmo=matchMedia("(prefers-reduced-motion: reduce)");
+// troca o conteúdo da página com uma passagem suave, onde o navegador tem esse recurso
+// (uma passagem interrompida por outra troca não é erro)
+const suave=f=>{
+  if(!document.startViewTransition||calmo.matches){f();return}
+  const t=document.startViewTransition(f);
+  t.ready.catch(()=>{});t.finished.catch(()=>{});
+};
 
 // estado da página
 let D,visao="coop",modo="proposta",cen=null,dia="seg",cam="c1",mapa="dia",comp=false,metrica="extra",filtro="todos";
 let foco=null,focoRel=false;                       // bairro em destaque no mapa, na folha e na linha do tempo
 let rel=480,T0=480,T1=1080,TL0=480,TL1=1080;       // relógio (minutos) e limites do dia e da linha do tempo
 let tocando=false,vel=1,ultimo=0,chaveRel="",piAgora=-2,linhas=[];
-let map,camada,camadaMov,ruas=null,ruasLigadas=false,linhaRuas=null,moveis=[],vez=0,vistaChave="";
+let map,camada,camadaMov,rendRota,ruas=null,ruasLigadas=false,linhaRuas=null,moveis=[],vez=0,vistaChave="",mapaPronto=false;
 const TRAJ={},PLANO=new Map(),GEO=new Map(),ONDE={},CORES=new Map();
 
 // as semanas propostas têm as partes do cenário; as da rota atual não têm.
@@ -517,6 +577,7 @@ function pronto(dados,dadosRuas){
   ]).map(t=>`<li>${t}</li>`).join("");
   iniciarMapa();
   lerHash();
+  document.body.classList.remove("carregando");
 }
 
 // ---------- cenário ----------
@@ -593,18 +654,31 @@ const METRICAS={
 };
 function grafico(){
   const n=nBairros(),[tit,f,fmt]=METRICAS[metrica],tempos=valores("tempo"),rT=dimensoes()[0][2];
-  const max=Math.max(1e-9,...cenarios().concat(atuais()).map(k=>f(D.semanas[k].resumo,n)));
-  const pc=v=>(v/max*100).toFixed(2)+"%";
+  // cada cenário é comparado com a rota atual do mesmo modelo; a escala é a maior diferença entre todos,
+  // para as barras dos dois modelos poderem ser comparadas entre si
+  const ref=k=>f(D.semanas[D.semanas[k].atual].resumo,n);
+  const maxd=Math.max(1e-9,...cenarios().map(k=>Math.abs(f(D.semanas[k].resumo,n)-ref(k))));
+  const pc=d=>(Math.abs(d)/maxd*50).toFixed(2)+"%";
+  const sinal=d=>(d<0?"−":"+")+fmt(Math.abs(d));
   let h="";
   for(const tv of tempos){
-    const ks=cenarios().filter(c=>String(D.semanas[c].partes.tempo)===tv);
+    const fora=k=>n-D.semanas[k].resumo.bairros;
+    // do melhor para o pior; quem deixa bairros sem coleta vai para o fim (exceto quando o gráfico mostra justamente isso)
+    const ks=cenarios().filter(c=>String(D.semanas[c].partes.tempo)===tv).sort((a,b)=>{
+      const A=D.semanas[a].resumo,B=D.semanas[b].resumo;
+      return (metrica!=="fora")*((fora(a)>0)-(fora(b)>0))||f(A,n)-f(B,n)||fora(a)-fora(b)||A.estrada_min-B.estrada_min;
+    });
     const ka=D.semanas[ks[0]].atual,va=f(D.semanas[ka].resumo,n);
-    h+=`<div class="gf-grupo"><h3>${tempos.length>1?"Modelo "+esc(rotulo("tempo",tv,rT).toLowerCase()):"Cenários"}</h3><p>${esc(tit)}. A linha preta marca a rota atual: ${esc(fmt(va))}.</p><div style="--ref:${pc(va)}">`;
+    h+=`<div class="gf-grupo"><h3>${tempos.length>1?"Modelo "+esc(rotulo("tempo",tv,rT).toLowerCase()):"Cenários"}</h3><p>${esc(tit)}, comparado com a rota atual (${esc(fmt(va))}).</p>`+
+      `<div class="gf-eixo" aria-hidden="true"><span></span><span><span>◂ menos que hoje</span><span>mais ▸</span></span><span></span></div><div>`;
+    let separou=false;
     for(const k of ks){
-      const S=D.semanas[k],v=f(S.resumo,n),fo=n-S.resumo.bairros;
-      h+=`<button class="gf-row ${modo!=="atual"&&k===cen?"sel":""}" data-s="${esc(k)}"><span class="gf-rot">${esc(descr(S,false))}</span><span class="gf-bar"><i class="${v<va?"bom":v>va?"ruim":""}" style="width:${pc(v)}"></i></span><span class="gf-val">${esc(fmt(v))}${metrica!=="fora"&&fo?`<small>${fo} sem coleta</small>`:""}</span></button>`;
+      const S=D.semanas[k],v=f(S.resumo,n),fo=fora(k),d=v-va,inc=metrica!=="fora"&&fo>0;
+      if(inc&&!separou){h+=`<p class="gf-sep">Deixam bairros sem coleta</p>`;separou=true}
+      const nota=inc?`<small class="fora">${fo} sem coleta</small>`:d?`<small class="${d<0?"bom":"ruim"}">${esc(sinal(d))}</small>`:`<small>igual a hoje</small>`;
+      h+=`<button class="gf-row ${inc?"incompleto":""} ${modo!=="atual"&&k===cen?"sel":""}" data-s="${esc(k)}"><span class="gf-rot">${esc(descr(S,false))}</span><span class="gf-bar">${d?`<i class="${d<0?"bom":"ruim"}" style="width:${pc(d)}"></i>`:""}</span><span class="gf-val">${esc(fmt(v))}${nota}</span></button>`;
     }
-    h+=`<button class="gf-row gf-atual ${modo==="atual"&&ka===chave()?"sel":""}" data-s="${esc(ka)}"><span class="gf-rot">Rota atual</span><span class="gf-bar"><i style="width:${pc(va)}"></i></span><span class="gf-val">${esc(fmt(va))}</span></button></div></div>`;
+    h+=`<button class="gf-row gf-atual ${modo==="atual"&&ka===chave()?"sel":""}" data-s="${esc(ka)}"><span class="gf-rot">Rota atual</span><span class="gf-bar"></span><span class="gf-val">${esc(fmt(va))}<small>referência</small></span></button></div></div>`;
   }
   $("grafico").innerHTML=h;
   for(const b of $("metricas").children)b.setAttribute("aria-pressed",b.dataset.m===metrica);
@@ -728,6 +802,28 @@ function iniciarMapa(){
   base.on("tileerror",()=>{if(!ruasLigadas&&ruas){ruasLigadas=true;linhaRuas=L.polyline(ruas,{color:corDe("--street"),weight:1.5,interactive:false}).addTo(map).bringToBack()}});
   camada=L.layerGroup().addTo(map);
   camadaMov=L.layerGroup().addTo(map);
+  // a rota escolhida fica numa camada própria (SVG), acima das outras linhas, para poder ser traçada aos poucos
+  map.createPane("rota").style.zIndex=450;
+  map.getPane("rota").style.pointerEvents="none";
+  rendRota=L.svg({pane:"rota"});
+}
+// desenha a linha da rota aos poucos, do galpão até o fim; se o mapa ainda está se movendo, espera ele parar
+function tracar(linha,esperar){
+  const el=linha.getElement();
+  if(!el)return;
+  el.style.opacity=0;
+  let feito=false;
+  const comecar=()=>{
+    if(feito)return;
+    feito=true;
+    if(!map.hasLayer(linha))return;
+    const n=el.getTotalLength();
+    el.style.strokeDasharray=n;el.style.strokeDashoffset=n;el.style.opacity=1;
+    el.getBoundingClientRect();
+    el.style.transition="stroke-dashoffset .9s ease-out";el.style.strokeDashoffset=0;
+    setTimeout(()=>{el.style.transition="";el.style.strokeDasharray="";el.style.strokeDashoffset=""},1000);
+  };
+  if(esperar){map.once("moveend",comecar);setTimeout(comecar,900)}else requestAnimationFrame(comecar);
 }
 // cor final de uma variável do CSS (o canvas do mapa não entende light-dark)
 function corDe(v){
@@ -748,6 +844,8 @@ function balao(nome){
 function desenhar(T,TA,ajustar){
   camada.clearLayers();camadaMov.clearLayers();moveis=[];
   const k=chave(),S=D.semanas[k],cd=cam+"_"+dia,d=S.dias[cd],fora=new Set(S.resumo.bairros_fora),O=onde(k);
+  const voar=mapaPronto&&!calmo.matches;   // na primeira vez o mapa já abre no lugar
+  mapaPronto=true;
   const casa=()=>L.marker(D.galpao,{icon:L.divIcon({className:"",html:'<div class="home"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 8 8 2l7 6v7H1Z" fill="#fff"/></svg></div>',iconSize:[30,30],iconAnchor:[15,15]})}).bindTooltip("Galpão").addTo(camada);
 
   if(mapa==="semana"){
@@ -761,7 +859,10 @@ function desenhar(T,TA,ajustar){
         .bindTooltip(nome+(o?` · ${nomeDia(o[0].dia)} · ${nomeCam(o[0].cam)} · ${o[0].hora}`:" · sem coleta na semana")).bindPopup(()=>balao(nome)).addTo(camada);
     }
     casa();
-    if(ajustar)map.fitBounds(L.latLngBounds(Object.values(D.bairros)),{padding:[20,20]});
+    if(ajustar){
+      const todosB=L.latLngBounds(Object.values(D.bairros));
+      if(voar)map.flyToBounds(todosB,{padding:[20,20],duration:.6});else map.fitBounds(todosB,{padding:[20,20],animate:false});
+    }
     return;
   }
 
@@ -794,7 +895,7 @@ function desenhar(T,TA,ajustar){
   let linha=null;
   if(d&&T[cd]){
     L.polyline(T[cd],{color:corDe("--bg"),weight:9,opacity:.9,interactive:false}).addTo(camada);
-    linha=L.polyline(T[cd],{color:corDe("--c"),weight:5,interactive:false}).addTo(camada);
+    linha=L.polyline(T[cd],{color:corDe("--c"),weight:5,interactive:false,renderer:rendRota,pane:"rota"}).addTo(camada);
   }
   if(d)for(const p of d.paradas)if(p.tipo==="bairro"&&D.bairros[p.local])
     L.marker(D.bairros[p.local],{icon:L.divIcon({className:"",html:`<div class="pin" data-l="${esc(p.local)}">${p.n}</div>`,iconSize:[28,28],iconAnchor:[14,14]})})
@@ -807,7 +908,13 @@ function desenhar(T,TA,ajustar){
     moveis.push({m,P,g:geo(k,c+"_"+dia,T[c+"_"+dia])});
   }
   if(foco&&D.bairros[foco])map.setView(D.bairros[foco],Math.max(map.getZoom(),15),{animate:false});
-  else if(ajustar){if(linha)map.fitBounds(linha.getBounds(),{padding:[24,24]});else map.setView(D.galpao,13.5)}
+  else if(ajustar){
+    if(!linha)map.setView(D.galpao,13.5,{animate:voar});
+    else{
+      if(voar)map.flyToBounds(linha.getBounds(),{padding:[24,24],duration:.6});else map.fitBounds(linha.getBounds(),{padding:[24,24],animate:false});
+      if(!calmo.matches)tracar(linha,voar);
+    }
+  }
   marcarFoco();
   atualizarRelogio();
 }
@@ -915,8 +1022,8 @@ function lerHash(){
   if(c1)cam=c1;
   mostrar();
 }
-function ir(){const h="#"+[visao,chave(),dia,cam].join("__");if(location.hash!==h)location.hash=h;else mostrar()}
-window.addEventListener("hashchange",lerHash);
+function ir(){const h="#"+[visao,chave(),dia,cam].join("__");if(location.hash!==h)location.hash=h;else suave(mostrar)}
+window.addEventListener("hashchange",()=>suave(lerHash));
 
 function trajetos(k){
   if(!TRAJ[k])TRAJ[k]=fetch(`trajetos/${encodeURIComponent(k)}.json`).then(r=>r.json()).catch(()=>({}));
@@ -1057,15 +1164,20 @@ noBotao("visoes",b=>{visao=b.dataset.v;ir()});
 $("verCen").addEventListener("click",()=>{visao="analise";ir()});
 noBotao("semanas",b=>{modo=b.dataset.s;ir()});
 noBotao("grupos",b=>trocar(b.dataset.k,b.dataset.v));
-noBotao("metricas",b=>{metrica=b.dataset.m;grafico()});
+noBotao("metricas",b=>{
+  metrica=b.dataset.m;grafico();
+  // as barras crescem a partir da linha da rota atual
+  const g=$("grafico");g.classList.remove("anima");void g.offsetWidth;g.classList.add("anima");
+  setTimeout(()=>g.classList.remove("anima"),600);
+});
 noBotao("grafico",b=>abrir(b.dataset.s));
 $("todos").addEventListener("click",e=>{const t=e.target.closest("tr[data-s]");if(t)abrir(t.dataset.s)});
 $("bairro").addEventListener("input",buscar);
 noBotao("achados",b=>irPara(b.dataset.l,true));
 noBotao("days",b=>{dia=b.dataset.d;ir()});
 noBotao("trucks",b=>{cam=b.dataset.c;ir()});
-noBotao("mapas",b=>{mapa=b.dataset.m;mostrar()});
-$("comp").addEventListener("click",()=>{comp=!comp;mostrar()});
+noBotao("mapas",b=>{mapa=b.dataset.m;suave(mostrar)});
+$("comp").addEventListener("click",()=>{comp=!comp;suave(mostrar)});
 noBotao("sheet",b=>{
   if(b.dataset.l)focar(b.dataset.l,"folha");
   else{const p=D.semanas[chave()].dias[cam+"_"+dia].paradas[+b.dataset.pi];rel=Math.min(Math.max(minutos(p.hora),T0),T1);atualizarRelogio()}
@@ -1109,21 +1221,22 @@ function aplicarTema(){
   CORES.clear();
   $("temaTexto").textContent=e?"Tema escuro":"Tema claro";
   $("tema").setAttribute("aria-label",e?"Mudar para o tema claro":"Mudar para o tema escuro");
+  $("tema").title=e?"Mudar para o tema claro":"Mudar para o tema escuro";
   if(linhaRuas)linhaRuas.setStyle({color:corDe("--street")});
   if(D)mostrar();
 }
-$("tema").addEventListener("click",()=>{
+$("tema").addEventListener("click",()=>suave(()=>{
   raiz.dataset.theme=escuro()?"light":"dark";
   try{localStorage.setItem("tema",raiz.dataset.theme)}catch(e){}
   aplicarTema();
-});
+}));
 sistemaEscuro.addEventListener("change",aplicarTema);
 const obsTema=new MutationObserver(()=>{if(escuro()!==raiz.hasAttribute("data-escuro"))aplicarTema()});
 obsTema.observe(raiz,{attributes:true,attributeFilter:["data-theme"]});
 aplicarTema();
 
 Promise.all([fetch("semana.json").then(r=>r.json()),fetch("ruas.json").then(r=>r.json()).catch(()=>null)])
-  .then(([a,b])=>pronto(a,b),()=>{const e=$("erro");e.style.display="block";e.textContent="Não foi possível carregar as rotas (semana.json). Abra a página por um servidor, por exemplo: python -m http.server"});
+  .then(([a,b])=>pronto(a,b),()=>{document.body.classList.remove("carregando");const e=$("erro");e.style.display="block";e.textContent="Não foi possível carregar as rotas (semana.json). Abra a página por um servidor, por exemplo: python -m http.server"});
 }
 </script>
 </body>
