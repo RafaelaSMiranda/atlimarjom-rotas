@@ -146,6 +146,78 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 .todos .ruim{color:var(--warn)}
 .todos .bom{color:var(--good);font-weight:600}
 
+/* visão de análise: cenário escolhido, estatística das rodadas e figuras */
+.painel .cartao{border:1px solid var(--line);margin-top:28px;padding-bottom:18px}
+.cartao .cenario{margin-top:14px}
+.cartao-fim{margin:14px 0 0}
+.btn.escura{background:var(--ink);color:var(--bg)}
+.an{padding-top:0}
+.an .sec:first-child{margin-top:26px}
+.an .stat strong{white-space:normal}
+.an h2 small{font:500 16px Barlow,sans-serif;text-transform:none;letter-spacing:0;color:var(--soft);margin-left:6px}
+.chips span{align-self:center;font-size:15px;color:var(--soft)}
+.est{width:100%;border-collapse:collapse;font-size:15px}
+.est th,.est td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.est thead th{font-weight:600;color:var(--soft);font-size:14px;vertical-align:bottom}
+.est th:first-child,.est .esq{text-align:left}
+.est tbody th{font-weight:600;white-space:normal;vertical-align:top;min-width:12em;max-width:19em;color:var(--ink)}
+.est .dp{color:var(--soft);font-weight:400}
+.est .m{font-weight:700}
+.est .ruim{color:var(--warn)}
+.est.justa{width:auto;min-width:min(100%,720px)}
+.est.clica tbody{cursor:pointer}
+.est.clica tbody:hover{background:var(--panel)}
+.est.clica tbody.sel{background:var(--panel)}
+.est.clica tbody.sel th[scope=rowgroup]{box-shadow:inset 4px 0 0 var(--good)}
+.est tr.grp th{text-align:left;font:700 17px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);padding-top:18px;max-width:none;border-bottom:2px solid var(--ink)}
+.est tr.ref td,.est tr.ref th{font-weight:700}
+.est tr.obs td{text-align:left;white-space:normal;color:var(--soft);font-size:14px}
+.a12{display:inline-block;position:relative;width:84px;height:10px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px;vertical-align:middle;margin-right:8px}
+.a12::after{content:"";position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;margin-left:-1px;background:var(--ink)}
+.a12 i{position:absolute;top:0;bottom:0}
+.a12 i.ga{left:50%;background:var(--c1);border-radius:0 3px 3px 0}
+.a12 i.de{right:50%;background:var(--c2);border-radius:3px 0 0 3px}
+.dec{display:inline-block;font:600 13px/1 Barlow,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.dec.ga{background:var(--c1);border-color:var(--c1);color:var(--bg)}
+.dec.de{background:var(--c2);border-color:var(--c2);color:var(--bg)}
+.fig{margin:0;background:#fff;color:#33403c;border:1px solid var(--line);border-radius:14px;padding:10px;max-width:1040px}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14px;padding:8px 6px 2px}
+.fig a{color:#0a56c9;white-space:nowrap}
+.fat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px 40px;align-items:start}
+.fat-b>p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.fat-b>p b{color:var(--ink);font-weight:600}
+.fat-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3.4em 5.6em;gap:10px;align-items:center;min-height:30px;font-size:15px}
+.fat-r.cab{font-size:12px;color:var(--soft);min-height:0;padding-bottom:2px}
+.fat-r>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fat-r.sig{font-weight:600}
+.fat-bar{height:14px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px;overflow:hidden}
+.fat-bar i{display:block;height:100%;background:var(--soft);opacity:.6}
+.fat-r.sig .fat-bar i{background:var(--ink);opacity:1}
+.tc{display:grid;gap:4px;max-width:820px;margin-bottom:22px}
+.tc-r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,9.5em);gap:12px;align-items:center;min-height:40px;font-size:15px}
+.tc-r small{display:block;color:var(--soft);font-size:13px}
+.tc-r>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tc-r .fat-bar i{background:var(--good);opacity:1}
+.dpl{display:grid;gap:4px;max-width:900px;margin:14px 0 18px}
+.dpl-r{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) minmax(0,15em);gap:12px;align-items:center;font-size:15px}
+.dpl-r>span:last-child{font-variant-numeric:tabular-nums}
+.dpl-r small{display:block;color:var(--soft);font-size:13px}
+.dpl-t{position:relative;height:30px}
+.dpl-t::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line)}
+.dpl-t .rf{position:absolute;top:0;bottom:0;border-left:2px dashed var(--soft)}
+.dpl-t .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--pc,var(--ink));box-shadow:0 0 0 2px var(--bg)}
+.dpl-t .pt.oco{background:var(--bg);box-shadow:inset 0 0 0 3px var(--ink)}
+.dpl-t .eb{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--pc);opacity:.45;border-radius:2px}
+.dpl-t .mx{position:absolute;top:50%;width:3px;height:14px;margin:-7px 0 0 -1px;background:var(--pc);border-radius:1px}
+.dpl-e{position:relative;height:20px;font-size:12px;color:var(--soft)}
+.dpl-e span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 36px;margin-top:18px;max-width:820px}
+.par dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+.par dt,.par dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+.par dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+pre.rel{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-height:560px;margin:8px 0 0}
+
 /* busca, dia e caminhão */
 .painel{padding-bottom:4px}
 #erro{display:none;padding:14px;border:1px solid var(--warn);border-radius:10px;color:var(--warn);margin-bottom:16px}
@@ -175,7 +247,7 @@ table.todos{width:100%;border-collapse:collapse;font-size:15px}
 .stat small{font:600 12px Barlow,sans-serif;color:var(--warn);display:block}
 
 /* mapa, relógio e folha */
-main.band{padding-top:14px}
+.corpo{padding-top:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
 .mapcard{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
 .mapbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -233,7 +305,7 @@ ol.sheet{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .sheet time small{font:600 12px Barlow,sans-serif;color:var(--warn)}
 .sheet li.late time{color:var(--warn)}
 .actions{margin-top:16px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;background:var(--c);color:var(--bg);text-decoration:none}
+.btn{display:inline-flex;align-items:center;font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--c);color:var(--bg);text-decoration:none;cursor:pointer}
 .actions p{margin:8px 0 0;font-size:14px;color:var(--soft)}
 
 /* o dia, hora a hora */
@@ -339,6 +411,11 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
   .placar{grid-template-columns:repeat(2,minmax(0,1fr))}.placar div:last-child{grid-column:1/-1}
   .muda{font-size:14px}.muda th,.muda td{padding:7px 6px}.muda .tag{display:none}
   .cz-dias{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fat-r{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 3.2em 5.2em;gap:8px;font-size:14px}
+  .tc-r,.dpl-r{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 0}
+  .tc-r .fat-bar,.dpl-t{grid-column:1/-1;grid-row:2}
+  .dpl-r>span:last-child{text-align:right}
+  .dpl-e{display:none}
 }
 </style>
 </head>
@@ -363,7 +440,7 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
       </button>
     </div>
   </div>
-  <div class="linha2">
+  <div class="linha2 so-coop">
     <div class="seg" id="semanas" role="group" aria-label="Qual rota mostrar">
       <button data-s="proposta">Rota proposta</button><button data-s="atual">Rota atual</button>
     </div>
@@ -371,25 +448,13 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
   </div>
   <p class="lede so-coop" id="lede"></p>
   <div class="placar so-coop" id="placar"></div>
-  <section class="cenario so-analise" aria-label="Cenário da rota proposta">
-    <div class="grupos" id="grupos"></div>
-    <p class="fixos" id="fixos"></p>
-    <details class="ajuda">
-      <summary>O que significa cada opção</summary>
-      <ul id="ajuda"></ul>
-    </details>
-  </section>
-  <section class="cartao so-analise" aria-label="Resumo das duas rotas">
-    <span class="etiqueta">Resumo da semana</span>
-    <p class="finding" id="finding"></p>
-    <p id="finding2"></p>
-    <div class="scroll"><table class="cmp" id="cmp"></table></div>
-  </section>
+  <p class="lede so-analise">Resultados dos experimentos da pesquisa: a melhor semana de cada cenário, a comparação estatística entre o GA e a DE e as figuras das rodadas.</p>
 </div></header>
 
+<main>
 <div class="band painel"><div class="wrap">
   <div id="erro"></div>
-  <section class="so-analise" style="margin-bottom:34px" aria-label="Comparação dos cenários">
+  <section class="so-analise" aria-label="Comparação dos cenários">
     <div class="gf-topo">
       <div>
         <h2>Todos os cenários</h2>
@@ -404,7 +469,23 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
       <summary>Ver a tabela com todos os números</summary>
       <div class="scroll"><table class="todos" id="todos"></table></div>
     </details>
+    <details class="tab ajuda">
+      <summary>O que significa cada opção dos cenários</summary>
+      <ul id="ajuda"></ul>
+    </details>
   </section>
+  <section class="cartao so-analise" aria-label="Cenário escolhido e rota atual">
+    <span class="etiqueta" id="etiqueta">Cenário escolhido</span>
+    <div class="cenario">
+      <div class="grupos" id="grupos"></div>
+      <p class="fixos" id="fixos"></p>
+    </div>
+    <p class="finding" id="finding"></p>
+    <p id="finding2"></p>
+    <div class="scroll"><table class="cmp" id="cmp"></table></div>
+    <p class="cartao-fim"><button class="btn escura" id="verMapa" type="button">Ver esta rota no mapa</button></p>
+  </section>
+  <div class="so-coop">
   <section class="busca" aria-label="Busca por bairro">
     <label for="bairro">Quando passa no meu bairro?</label>
     <div class="campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bairro" type="search" placeholder="Digite o nome do bairro" autocomplete="off" spellcheck="false"></div>
@@ -415,16 +496,17 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
     <div class="seg" id="trucks" role="group" aria-label="Caminhão"></div>
   </div>
   <div class="stats" id="stats"></div>
+  </div>
 </div></div>
 
-<main class="band"><div class="wrap">
+<div class="band corpo so-coop"><div class="wrap">
   <div class="grid">
     <section class="mapcard" id="mapa" aria-label="Mapa da rota">
       <div class="mapbar">
         <div class="seg" id="mapas" role="group" aria-label="O que o mapa mostra">
           <button data-m="dia">Rota do dia</button><button data-m="semana">Semana inteira</button>
         </div>
-        <button class="tog so-analise" id="comp" type="button" aria-pressed="false">Comparar com a rota atual</button>
+        <button class="tog" id="comp" type="button" aria-pressed="false">Comparar com a rota atual</button>
       </div>
       <div id="map"></div>
       <div class="player" id="player">
@@ -468,7 +550,66 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
   </section>
 
   <p class="note" id="nota"></p>
-</div></main>
+</div></div>
+
+<div class="band an so-analise"><div class="wrap">
+  <section class="sec" aria-label="Estatística das rodadas">
+    <h2>Estatística das rodadas</h2>
+    <p class="expl">Cada conjunto reúne as rodadas do GA e da DE feitas com o mesmo tempo de coleta. As análises abaixo são do conjunto do cenário escolhido.</p>
+    <div class="chips" id="conjuntos" role="group" aria-label="Conjunto de rodadas"></div>
+    <p class="finding" id="anFrase"></p>
+    <div class="stats" id="anPlacar"></div>
+  </section>
+
+  <section class="sec" aria-label="GA e DE em cada cenário">
+    <h2>GA × DE em cada cenário</h2>
+    <p class="expl" id="gdExpl"></p>
+    <div class="scroll"><table class="est clica" id="gaDe"></table></div>
+    <p class="note" id="gdNota"></p>
+  </section>
+
+  <section class="sec" aria-label="Figuras do experimento">
+    <h2>Figuras do experimento</h2>
+    <p class="expl">As figuras das rodadas deste conjunto, com um painel para cada cenário. GA em azul, DE em laranja.</p>
+    <div class="chips" id="figs" role="group" aria-label="Figura"></div>
+    <div id="figura"></div>
+  </section>
+
+  <section class="sec" aria-label="Efeito dos fatores">
+    <h2>O que pesa no resultado</h2>
+    <p class="expl">Análise de variância com três fatores: o algoritmo, o almoço e a regra dos vizinhos. O η² parcial é a parte da variação que cada fator explica; quanto maior a barra, mais o fator pesa.</p>
+    <div class="fat" id="fatores"></div>
+  </section>
+
+  <section class="sec" aria-label="Cartaz nas regras do modelo">
+    <h2>O cartaz nas regras do modelo</h2>
+    <p class="expl" id="czExpl"></p>
+    <div class="scroll"><table class="est" id="czTab"></table></div>
+    <p class="note" id="czNota"></p>
+  </section>
+
+  <section class="sec" id="secSens" aria-label="Efeito do tempo de coleta">
+    <h2>Efeito do tempo de coleta</h2>
+    <p class="expl" id="snExpl"></p>
+    <div id="sens"></div>
+  </section>
+
+  <section class="sec" id="secExato" aria-label="Comparação com o método exato">
+    <h2>Comparação com o método exato</h2>
+    <div id="exato"></div>
+  </section>
+
+  <section class="sec" aria-label="Instância e parâmetros">
+    <h2>Instância e parâmetros</h2>
+    <div id="inst"></div>
+  </section>
+
+  <details class="tab" style="margin-top:34px">
+    <summary>Ver o relatório estatístico completo deste conjunto</summary>
+    <pre class="rel" id="rel"></pre>
+  </details>
+</div></div>
+</main>
 
 <footer class="marca rodape"><div class="wrap">
   <img src="logo.png" alt="" width="110" height="59">
@@ -507,6 +648,7 @@ let foco=null,focoRel=false;                       // bairro em destaque no mapa
 let rel=480,T0=480,T1=1080,TL0=480,TL1=1080;       // relógio (minutos) e limites do dia e da linha do tempo
 let tocando=false,vel=1,ultimo=0,chaveRel="",piAgora=-2,linhas=[];
 let map,camada,camadaMov,rendRota,ruas=null,ruasLigadas=false,linhaRuas=null,moveis=[],vez=0,vistaChave="",mapaPronto=false;
+let AN=null,anPedido=null,anErro=false,figSel=null,figComp=null,relDe="",visaoNaTela=null,rolarAoMapa=false;   // visão de análise
 const TRAJ={},PLANO=new Map(),GEO=new Map(),ONDE={},CORES=new Map();
 
 // as semanas propostas têm as partes do cenário; as da rota atual não têm.
@@ -514,7 +656,7 @@ const TRAJ={},PLANO=new Map(),GEO=new Map(),ONDE={},CORES=new Map();
 const chave=()=>modo==="atual"?D.semanas[cen].atual:cen;
 const cenarios=()=>Object.keys(D.semanas).filter(k=>D.semanas[k].partes);
 const atuais=()=>Object.keys(D.semanas).filter(k=>!D.semanas[k].partes);
-const comparando=()=>comp&&visao==="analise"&&modo==="proposta";
+const comparando=()=>comp&&modo==="proposta";
 const nBairros=()=>Object.keys(D.bairros).length;
 
 // variações do cenário: rótulo do grupo, das opções e a frase usada quando não varia
@@ -532,7 +674,7 @@ function dimensoes(){
 }
 const rotulo=(k,v,r)=>r[v]??(k==="n_vizinhos"?v+" vizinhos":k==="caminhoes"?v+" caminhões":String(v));
 const frase=(k,v,f)=>f[v]??(k==="n_vizinhos"?"regra dos "+v+" vizinhos":k==="caminhoes"?v+" caminhões":String(v));
-const ORDEM={tempo:["medido","intermediario","calculado"],almoco:["fixo","janela"],extra:["sem","com"],sexta:["fixa","livre"],sabado:["nao","manha","inteiro"]};
+const ORDEM={tempo:[],almoco:["fixo","janela"],extra:["sem","com"],sexta:["fixa","livre"],sabado:["nao","manha","inteiro"]};
 const NOTA_TEMPO={medido:"medido no caminhão (tacógrafo de julho e agosto de 2026)",intermediario:"do modelo calibrado pelo tacógrafo do caminhão (o tempo calculado multiplicado por 0,75)",calculado:"do modelo original, calculado pelo comprimento das ruas"};
 const valores=k=>[...new Set(cenarios().map(c=>String(D.semanas[c].partes[k])))].sort((a,b)=>ORDEM[k]?ORDEM[k].indexOf(a)-ORDEM[k].indexOf(b):a-b);
 // descrição curta do cenário: o que muda em relação às regras de hoje
@@ -551,6 +693,8 @@ function descr(S,comModelo){
 function pronto(dados,dadosRuas){
   D=dados;ruas=dadosRuas;
   const lista=cenarios();
+  // os modelos aparecem na ordem dos conjuntos da página (o primeiro é o principal)
+  ORDEM.tempo=[...new Set(lista.map(c=>String(D.semanas[c].partes.tempo)))];
   // começa no primeiro conjunto, no cenário que atende tudo com menos hora extra;
   // no empate, primeiro o que não usa hora extra e depois o de menos estrada
   const ordem=c=>{const S=D.semanas[c];return [S.resumo.hora_extra_h,S.partes.extra==="com"?1:0,S.resumo.estrada_min]};
@@ -563,9 +707,11 @@ function pronto(dados,dadosRuas){
     (inter?` <b>Calibrado:</b> o tempo de coleta multiplicado por ${num(inter.alfa,2)}. Fica entre o medido e o original.`:"")+
     ` <b>Original:</b> a conta inicial, mais lenta. Serve de margem para o caso de o caminhão passar com mais calma em todas as ruas.`
   ]:inter?[
-    `<b>Modelo — calibrado:</b> o tempo de coleta de cada bairro foi ajustado pelo que o tacógrafo do caminhão 2 registrou em julho e agosto de 2026: é o tempo do modelo original multiplicado por ${num(inter.alfa,2)}. A rota atual também é recalculada com esse tempo, para a comparação ser justa. <b>Original:</b> a conta inicial, pelo comprimento das ruas, mais lenta. Serve de margem para o caso de o caminhão passar com mais calma em todas as ruas.`,
-    `A sexta livre, o sábado e o terceiro caminhão só foram calculados no modelo original.`
+    `<b>Modelo — calibrado:</b> o tempo de coleta de cada bairro foi ajustado pelo que o tacógrafo do caminhão 2 registrou em julho e agosto de 2026: é o tempo do modelo original multiplicado por ${num(inter.alfa,2)}. A rota atual também é recalculada com esse tempo, para a comparação ser justa. <b>Original:</b> a conta inicial, pelo comprimento das ruas, mais lenta. Serve de margem para o caso de o caminhão passar com mais calma em todas as ruas.`
   ]:[];
+  // variações que só existem em um dos modelos
+  const comVar=ORDEM.tempo.filter(t=>lista.some(c=>{const q=D.semanas[c].partes;return q.tempo===t&&(q.sexta!=="fixa"||+q.caminhoes>2||q.sabado!=="nao")}));
+  if(ORDEM.tempo.length>1&&comVar.length===1)sobreTempo.push(`A sexta livre, o sábado e o terceiro caminhão só foram calculados no ${frase("tempo",comVar[0],dimensoes()[0][3])}.`);
   $("ajuda").innerHTML=sobreTempo.concat([
     `<b>Almoço às ${esc(J.almoco_fixo)}:</b> as equipes param todas no mesmo horário. <b>Em janela:</b> o almoço começa entre ${esc(J.almoco_janela)} e ${esc(J.almoco_janela_fim)}, quando a viagem da manhã termina.`,
     `<b>Hora extra — não:</b> os caminhões voltam até as ${esc(J.fim)} e os bairros que não cabem ficam sem coleta na semana. <b>Sim:</b> todos os bairros são atendidos, mesmo passando das ${esc(J.fim)}.`,
@@ -621,6 +767,8 @@ function comparar(){
     ?(P.hora_extra_h===0&&A.hora_extra_h>0?`${suj} atende todos os ${n} bairros sem hora extra. Hoje são ${num(A.hora_extra_h)} h de hora extra por semana.`
       :`${suj} atende todos os ${n} bairros com ${num(Math.abs(dif))} h ${dif>=0?"a menos":"a mais"} de hora extra por semana que a rota atual.`)
     :`${suj} atende ${P.bairros} de ${n} bairros ${P.hora_extra_h>0?"com "+num(P.hora_extra_h)+" h de hora extra":"sem hora extra"}: ${n-P.bairros} bairros ficam sem coleta na semana.`;
+  $("etiqueta").textContent=modo==="atual"?"Rota atual":"Cenário escolhido";
+  $("verMapa").textContent=modo==="atual"?"Ver a rota atual no mapa":"Ver esta rota no mapa";
   $("finding").textContent=f1("Este cenário");
   $("finding2").textContent=(P.dias_depois_do_fim?`Ele tem hora extra em ${P.dias_depois_do_fim} dos ${P.caminhao_dias} caminhão-dias, em média ${num(medP)} h em cada`:`Nenhum caminhão passa das ${D.jornada.fim}`)+`; hoje são ${A.dias_depois_do_fim} caminhão-dias, em média ${num(medA)} h em cada. Só conta como hora extra o que passa mais de ${D.jornada.tolerancia_min} min das ${D.jornada.fim}.`;
   const linhasT=[
@@ -694,6 +842,226 @@ function todos(){
   for(const k of atuais()){const S=D.semanas[k];
     h+=linha(k,S,dims.map(([d,t,r],i)=>`<td>${d==="tempo"?esc(rotulo(d,S.tempo,r)):i===(temTempo?1:0)?"Rota atual":""}</td>`).join(""))}
   $("todos").innerHTML=h+"</tbody>";
+}
+
+// ---------- análise: estatística das rodadas ----------
+
+const conjunto=()=>D.semanas[cen].conjunto;
+const tempoDoConjunto=cj=>{const k=cenarios().find(c=>D.semanas[c].conjunto===cj);return k?D.semanas[k].partes.tempo:null};
+const CURTO={almoco:"almoço",extra:"hora extra",n_vizinhos:"vizinhos",sexta:"sexta livre",caminhoes:"3º caminhão",sabado:"sábado"};
+const juntar=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:l.join("");
+const pTxt=p=>p<0.001?"p < 0,001":"p = "+num(p,3);
+const pCel=p=>p<0.001?"&lt; 0,001":num(p,3);
+const maiuscula=t=>t.charAt(0).toUpperCase()+t.slice(1);
+// "todos-fixo-sem-0-fixa-2-nao" -> as partes do cenário
+const partesDoNome=c=>{const [bairros,almoco,extra,n_vizinhos,sexta,caminhoes,sabado]=c.split("-");return {bairros,almoco,extra,n_vizinhos,sexta,caminhoes,sabado}};
+const chaveDoNome=(c,alfa)=>cenarios().find(k=>D.semanas[k].alfa===alfa&&(k===c||k.startsWith(c+"-alfa")));
+const semExtra=t=>t.replace(/ · (sem|com) hora extra/,"");
+
+function nomeConjunto(cj){
+  const ks=cenarios().filter(c=>D.semanas[c].conjunto===cj),tempo=tempoDoConjunto(cj);
+  let nome=rotulo("tempo",tempo,dimensoes()[0][2]);
+  // dois conjuntos do mesmo modelo: o segundo leva o nome do que varia nele
+  if(D.conjuntos.filter(x=>tempoDoConjunto(x)===tempo).indexOf(cj)>0){
+    const varia=Object.keys(CURTO).filter(d=>new Set(ks.map(c=>String(D.semanas[c].partes[d]))).size>1);
+    if(varia.length)nome+=" · "+juntar(varia.map(d=>CURTO[d]));
+  }
+  return nome;
+}
+// cenário do conjunto pedido que mais se parece com o que está na tela
+function noConjunto(cj){
+  const P=D.semanas[cen].partes;
+  const iguais=c=>Object.keys(P).filter(x=>x!=="tempo"&&String(D.semanas[c].partes[x])===String(P[x])).length;
+  return cenarios().filter(c=>D.semanas[c].conjunto===cj).sort((a,b)=>iguais(b)-iguais(a))[0];
+}
+
+function analise(){
+  const cj=conjunto();
+  $("conjuntos").innerHTML=D.conjuntos.filter(tempoDoConjunto).map(x=>`<button type="button" data-c="${esc(x)}" aria-pressed="${x===cj}">${esc(nomeConjunto(x))}</button>`).join("");
+  if(!AN){
+    $("anFrase").textContent=anErro?"Não foi possível carregar a estatística das rodadas (analise.json).":"Carregando a estatística das rodadas…";
+    if(!anPedido)anPedido=fetch("analise.json").then(r=>r.json()).then(a=>{AN=a;if(visao==="analise")mostrar()},()=>{anErro=true;anPedido=null;if(visao==="analise")mostrar()});
+    return;
+  }
+  const C=AN.conjuntos[cj];
+  if(!C){$("anFrase").textContent="Este conjunto não tem estatística gravada.";return}
+  anResumo(C);anGaDe(C);anFiguras(C,cj);anFatores(C);anCartaz(C);anSens();anExato();anInst();
+  // o relatório só é trocado quando muda o conjunto, para não fechar quem está lendo
+  if(relDe!==cj){relDe=cj;$("rel").textContent=C.relatorio}
+}
+
+function anResumo(C){
+  const cens=Object.keys(C.resumo).length,J=C.juntos,T=C.tempo;
+  const com=alg=>new Set(C.ga_de.filter(x=>x.decisao&&x.decisao.startsWith(alg+" ")).map(x=>x.cenario)).size;
+  const nGA=com("GA"),nDE=com("DE"),algum=new Set(C.ga_de.filter(x=>x.decisao&&/^(GA|DE) /.test(x.decisao)).map(x=>x.cenario)).size;
+  const quantos=n=>n===1?"1 cenário":n+" cenários";
+  let f;
+  if(!J)f="";
+  else if(/^(GA|DE) /.test(J.decisao)){
+    const ga=J.decisao.startsWith("GA"),n=ga?nGA:nDE,o=ga?nDE:nGA;
+    f=`Com todos os cenários juntos, ${ga?"o GA é melhor que a DE":"a DE é melhor que o GA"} (${pTxt(J.p_welch)}). A diferença aparece em ${n} dos ${cens} cenários`+(o?`; ${ga?"a DE":"o GA"} é melhor em ${o}.`:".");
+  }else f=`Com todos os cenários juntos, não há diferença entre o GA e a DE (${pTxt(J.p_welch)}). `+(algum?`Olhando um cenário de cada vez, o GA é melhor em ${quantos(nGA)} e a DE em ${quantos(nDE)}.`:"Nenhum cenário tem diferença significativa.");
+  $("anFrase").textContent=f;
+  $("anPlacar").innerHTML=`<div class="stat"><span>Rodadas do conjunto</span><strong>${C.rodadas}</strong><span>${cens} cenários × 2 algoritmos × ${AN.instancia.sementes} sementes</span></div>`+
+    (J?`<div class="stat"><span>Todos os cenários juntos</span><strong>${esc(maiuscula(J.decisao))}</strong><span>d de Cohen ${num(J.d,2).replace("-","−")} · A12 ${num(J.a12,2)}</span></div>`:"")+
+    `<div class="stat"><span>Cenários com diferença</span><strong>${algum} de ${cens}</strong><span>GA melhor em ${nGA} · DE melhor em ${nDE}</span></div>`+
+    (T.ga&&T.de?`<div class="stat"><span>Tempo por rodada</span><strong>${num(T.ga.media_s,0)} s e ${num(T.de.media_s,0)} s</strong><span>GA e DE · somas de ${num(T.ga.soma_min,0)} e ${num(T.de.soma_min,0)} min</span></div>`:"");
+}
+
+const MEDIDA={cobertura:["Cobertura (%)",2],"pior dia":["Pior dia (h)",2],"hora extra":["Hora extra (h)",2],estrada:["Estrada (min)",1]};
+function anGaDe(C){
+  const grupos=new Map();
+  for(const x of C.ga_de){if(!grupos.has(x.cenario))grupos.set(x.cenario,[]);grupos.get(x.cenario).push(x)}
+  const valor=(x,alg)=>{
+    const casas=(MEDIDA[x.medida]||[0,2])[1],r=C.resumo[x.cenario]&&C.resumo[x.cenario][alg][x.medida];
+    const melhor=x.decisao&&x.decisao.toLowerCase().startsWith(alg+" ");
+    return `<td class="${melhor?"m":""}">${num(x["media_"+alg],casas)}${r&&r.dp!==undefined?` <span class="dp">± ${num(r.dp,casas)}</span>`:""}</td>`;
+  };
+  const decisao=x=>{
+    if(x.sem_variacao)return `<span class="dec">sem variação</span>`;
+    const t=x.decisao,c=t.startsWith("GA ")?"ga":t.startsWith("DE ")?"de":"";
+    return `<span class="dec ${c}">${esc(t==="sem diferença, equivalentes"?"equivalentes":t)}</span>`;
+  };
+  let h=`<thead><tr><th>Cenário</th><th class="esq">Medida</th><th>GA <span class="dp">média ± dp</span></th><th>DE <span class="dp">média ± dp</span></th><th class="esq">A12 <span class="dp">◂ DE · GA ▸</span></th><th class="esq">Teste</th><th>p Holm</th><th class="esq">Decisão</th></tr></thead>`;
+  for(const [c,linhasC] of grupos){
+    const k=chaveDoNome(c,C.alfa);
+    h+=`<tbody ${k?`data-s="${esc(k)}"`:""} class="${k&&k===cen&&modo!=="atual"?"sel":""}">`+linhasC.map((x,i)=>{
+      const barra=x.sem_variacao?"—":`<span class="a12"><i class="${x.a12>=.5?"ga":"de"}" style="width:${(Math.abs(x.a12-.5)*100).toFixed(1)}%"></i></span>${num(x.a12,2)}`;
+      return `<tr>${i?"":`<th scope="rowgroup" rowspan="${linhasC.length}">${esc(descr({partes:partesDoNome(c)},false))}</th>`}<td class="esq">${esc((MEDIDA[x.medida]||[x.medida])[0])}</td>${valor(x,"ga")}${valor(x,"de")}<td class="esq">${barra}</td><td class="esq">${x.sem_variacao?"—":esc(x.teste)}</td><td>${x.sem_variacao?"—":pCel(x.p_holm)}</td><td class="esq">${decisao(x)}</td></tr>`}).join("")+`</tbody>`;
+  }
+  $("gaDe").innerHTML=h;
+  const M=AN.margens,estrada=C.ga_de.some(x=>x.medida==="estrada");
+  $("gdExpl").textContent=`${AN.instancia.sementes} rodadas de cada algoritmo em cada cenário. Sem hora extra a medida é a cobertura; com hora extra, o pior dia e a hora extra da semana, nas rodadas que cobriram toda a demanda.`+(estrada?" Quando essas medidas saem iguais em todas as rodadas, entra o tempo de estrada.":"")+" Toque num cenário para escolhê-lo.";
+  $("gdNota").textContent=`Pior dia: hora extra do caminhão-dia que termina mais tarde. p Holm: valor p corrigido pelo número de comparações; nível de significância ${num(AN.significancia,2)}. A12 de Vargha e Delaney: chance de uma rodada do GA ser melhor que uma da DE (0,5 = sem efeito). Equivalentes: o teste de equivalência confirma que a diferença é menor que ${num(M.cobertura,1)} ponto percentual na cobertura, ${num(M["pior dia"],1)} h no pior dia, ${num(M["hora extra"],1)} h na hora extra`+(estrada?` e ${num(M.estrada,0)} min na estrada`:"")+`. Aqui a hora extra é a do modelo, sem a tolerância de ${D.jornada.tolerancia_min} min usada nos cenários acima.`;
+}
+
+const MED_FIG={cobertura:"cobertura",hora_extra:"hora extra",pior_dia:"pior dia",estrada:"tempo de estrada"};
+const partesDaFigura=f=>{const m=/^(convergencia|caixas)_(?:(.+)_)?(sem|com)_hora_extra$/.exec(f);return m?{tipo:m[1],medida:m[2]||"",extra:m[3]}:null};
+function ordemDaFigura(f){
+  const q=partesDaFigura(f);
+  if(!q)return 99;
+  const i=Object.keys(MED_FIG).indexOf(q.medida);
+  return (q.tipo==="convergencia"?0:10+2*(i<0?8:i))+(q.extra==="com"?1:0);
+}
+function nomeDaFigura(f,todas){
+  const q=partesDaFigura(f);
+  if(!q)return f.replace(/_/g," ");
+  // "sem/com hora extra" só entra no nome quando o conjunto tem as duas figuras
+  const duas=todas.some(g=>{const o=partesDaFigura(g);return o&&g!==f&&o.tipo===q.tipo&&o.medida===q.medida});
+  return (q.tipo==="convergencia"?"Convergência":"Caixas: "+(MED_FIG[q.medida]||q.medida.replace(/_/g," ")))+(duas||q.tipo==="convergencia"?" · "+q.extra+" hora extra":"");
+}
+function legendaDaFigura(f){
+  const q=partesDaFigura(f);
+  if(!q)return "";
+  if(q.tipo==="convergencia")return (q.extra==="sem"?"Cobertura ao longo das avaliações da função objetivo.":"Hora extra ao longo das avaliações, nas rodadas que já cobrem toda a demanda.")+" A linha é a média das rodadas e a faixa vai do menor ao maior valor.";
+  return `Distribuição das rodadas de cada algoritmo em cada cenário ${q.extra} hora extra: ${MED_FIG[q.medida]||q.medida.replace(/_/g," ")}.`;
+}
+function anFiguras(C,cj){
+  const fs=(C.figuras||[]).slice().sort((a,b)=>ordemDaFigura(a)-ordemDaFigura(b));
+  if(!fs.length){$("figs").innerHTML="";$("figura").innerHTML=`<p class="note">Este conjunto não tem figuras.</p>`;return}
+  if(!fs.includes(figSel))figSel=fs[0];
+  const outros=D.conjuntos.filter(x=>x!==cj&&tempoDoConjunto(x)&&AN.conjuntos[x]&&(AN.conjuntos[x].figuras||[]).includes(figSel));
+  if(!outros.includes(figComp))figComp=null;
+  $("figs").innerHTML=fs.map(f=>`<button type="button" data-f="${esc(f)}" aria-pressed="${f===figSel}">${esc(nomeDaFigura(f,fs))}</button>`).join("");
+  const figura=x=>{
+    const src=`figuras/${encodeURIComponent(x)}/${encodeURIComponent(figSel)}.png`;
+    return `<figure class="fig"><div class="scroll"><img src="${src}" alt="${esc(nomeDaFigura(figSel,fs)+", conjunto "+nomeConjunto(x))}"></div><figcaption><b>${esc(nomeConjunto(x))}.</b> ${esc(legendaDaFigura(figSel))} <a href="${src}" target="_blank" rel="noopener">Abrir em tamanho real</a></figcaption></figure>`};
+  $("figura").innerHTML=figura(cj)+(outros.length?`<div class="chips" role="group" aria-label="Comparar com outro conjunto"><span>Comparar com a mesma figura de:</span>${outros.map(x=>`<button type="button" data-c="${esc(x)}" aria-pressed="${x===figComp}">${esc(nomeConjunto(x))}</button>`).join("")}</div>`:"")+(figComp?figura(figComp):"");
+}
+
+function anFatores(C){
+  const V=C.variancia,sig=AN.significancia;
+  if(V.nao_se_aplica){$("fatores").innerHTML=`<p class="note" style="margin:0">Não se aplica a este conjunto: ${esc(V.nao_se_aplica)}.</p>`;return}
+  $("fatores").innerHTML=V.blocos.map(b=>{
+    let h=`<div class="fat-b"><h3>${esc(maiuscula(b.resposta))}</h3><p>Cenários ${esc(b.hora_extra)} hora extra · ${b.rodadas} rodadas</p>`;
+    if(!b.termos.length)return h+`<p>Sem variação: todas as rodadas deram o mesmo valor, não há o que analisar.</p></div>`;
+    h+=`<p>`+Object.entries(b.medias).map(([f,niv])=>`<b>${esc(maiuscula(f))}:</b> `+Object.entries(niv).map(([n,v])=>`${esc(n)} = ${num(v,2)}`).join(" · ")).join("<br>")+`</p>`;
+    h+=`<div class="fat-r cab"><span>Fonte</span><span>η² parcial</span><span></span><span>p</span></div>`;
+    const difere=[];
+    b.termos.forEach((t,i)=>{
+      const s1=t.p<sig,q=b.postos[i];
+      if(q&&(q.p<sig)!==s1)difere.push(t.fonte.replace(/ x /g," × "));
+      h+=`<div class="fat-r ${s1?"sig":""}" title="F = ${num(t.F,2)} · ${t.gl} grau de liberdade"><span>${esc(t.fonte.replace(/ x /g," × "))}</span><span class="fat-bar"><i style="width:${(100*Math.min(1,t.eta2)).toFixed(1)}%"></i></span><span>${num(t.eta2,3)}</span><span>${pCel(t.p)}</span></div>`;
+    });
+    const pres=b.p_normalidade!==undefined?`normalidade dos resíduos ${pTxt(b.p_normalidade)}, variâncias iguais ${pTxt(b.p_variancias)}`:"";
+    h+=`<p style="margin-top:10px">Barra escura: efeito significativo (p &lt; ${num(sig,2)}). `+(b.postos.length?`Os pressupostos não foram atendidos (${pres}); refeita com os postos, a análise `+(difere.length?`muda a decisão de: ${esc(juntar(difere))}.`:`aponta os mesmos efeitos.`):(pres?`Pressupostos atendidos (${pres}).`:""))+`</p>`;
+    return h+`</div>`;
+  }).join("");
+}
+
+function anCartaz(C){
+  const G=C.cartaz.grupos,J=D.jornada;
+  // do nome "GA, 0 viz., fixa, 2 cam., sáb. nao" ficam o algoritmo e o que varia no conjunto
+  const nomes=G.flatMap(g=>g.linhas).filter(l=>l.nome!=="cartaz").map(l=>l.nome.split(", "));
+  const varia=[0,1,2,3,4].filter(i=>i===0||new Set(nomes.map(q=>q[i])).size>1);
+  const texto=[x=>x,x=>parseInt(x)?parseInt(x)+" vizinhos":"sem vizinhos",x=>x==="livre"?"sexta livre":"sexta como no cartaz",x=>parseInt(x)+" caminhões",x=>({nao:"sem sábado",manha:"sábado de manhã",inteiro:"sábado o dia inteiro"})[x.replace("sáb. ","")]||x];
+  const nome=n=>n==="cartaz"?"Cartaz":n.split(", ").map((q,i)=>varia.includes(i)&&texto[i]?texto[i](q):null).filter(Boolean).join(" · ");
+  let h=`<thead><tr><th>Semana</th><th>Material coletado</th><th>Hora extra</th><th>Pior dia</th><th>Estrada</th><th>Bairros sem coleta</th><th>Dias depois das ${esc(J.fim)}</th><th>Último término</th></tr></thead>`;
+  for(const g of G){
+    h+=`<tbody><tr class="grp"><th colspan="8">${g.almoco==="fixo"?"Almoço às "+esc(J.almoco_fixo):"Almoço em janela"} · ${esc(g.hora_extra)} hora extra</th></tr>`+
+      g.linhas.map(l=>`<tr class="${l.nome==="cartaz"?"ref":""}"><td class="esq">${esc(nome(l.nome))}</td><td>${num(l.cobertura_m3)} m³ <span class="dp">${num(l.cobertura_pct)}%</span></td><td>${num(l.hora_extra_h)} h</td><td>${num(l.pior_dia_h)} h</td><td>${l.estrada_min} min</td><td class="${l.fora?"ruim":""}">${l.fora}</td><td>${l.dias_depois}</td><td>${hora(l.ultimo_fim)}</td></tr>`).join("")+
+      (g.fora.length?`<tr class="obs"><td colspan="8">No cartaz ficam sem coleta: ${esc(g.fora.join(", "))}.</td></tr>`:"")+`</tbody>`;
+  }
+  $("czTab").innerHTML=h;
+  $("czExpl").textContent="A semana do cartaz avaliada com as regras de cada grupo de cenários, ao lado da melhor semana do GA e da DE. No cartaz, o dia e o caminhão de cada bairro são os de hoje; o turno e a ordem dos bairros foram escolhidos pelo GA. Como no modelo cada caminhão faz duas viagens por dia, o que não cabe nelas fica sem coleta. Por isso os números do cartaz não são os da rota atual dos cenários acima, que simula o dia inteiro da cooperativa.";
+  $("czNota").textContent=`Sem hora extra, o que não cabe até as ${J.fim} fica sem coleta na semana. Aqui a hora extra é a do modelo, sem a tolerância de ${J.tolerancia_min} min.`;
+}
+
+function anSens(){
+  // um conjunto para cada tempo de coleta (o primeiro de cada um), do mais rápido para o mais lento
+  const vistos=new Set(),cs=[];
+  for(const cj of D.conjuntos){const C=AN.conjuntos[cj];if(C&&tempoDoConjunto(cj)&&!vistos.has(C.alfa)){vistos.add(C.alfa);cs.push([cj,C])}}
+  cs.sort((a,b)=>a[1].alfa-b[1].alfa);
+  $("secSens").hidden=cs.length<2;
+  if(cs.length<2)return;
+  const I=AN.instancia,rT=dimensoes()[0][2],nomes=cs.map(([cj])=>rotulo("tempo",tempoDoConjunto(cj),rT));
+  $("snExpl").textContent=`O tempo de coleta de cada bairro foi calculado pelo comprimento das ruas (modelo original) e depois multiplicado por um fator menor, tirado do tacógrafo do caminhão. As barras mostram o tempo de coleta dos ${I.bairros} bairros na semana; a barra cheia seria a jornada dos caminhões (${num(I.jornada_min,0)} min, sem o almoço). O que sobra fica para a estrada e as descargas.`;
+  let h=`<div class="tc">`+cs.map(([,C],i)=>`<div class="tc-r"><span>${esc(nomes[i])}<small>tempo calculado × ${num(C.alfa,2)}</small></span><span class="fat-bar"><i style="width:${Math.min(100,100*C.atendimento_min/I.jornada_min).toFixed(1)}%"></i></span><span>${num(C.atendimento_min,0)} min<small>${num(100*C.atendimento_min/I.jornada_min,0)}% da jornada</small></span></div>`).join("")+`</div>`;
+  const comuns=Object.keys(cs[0][1].resumo).filter(c=>cs.every(([,C])=>C.resumo[c]));
+  const bloco=(extra,titulo,medida)=>{
+    const lista=comuns.filter(c=>partesDoNome(c).extra===extra);
+    if(!lista.length)return "";
+    return `<tbody><tr class="grp"><th colspan="${1+2*cs.length}">${titulo}</th></tr>`+lista.map(c=>`<tr><td class="esq">${esc(semExtra(descr({partes:partesDoNome(c)},true).replace(/^[^·]*· /,"")))}</td>`+cs.map(([,C])=>["ga","de"].map(a=>`<td>${num(C.resumo[c][a][medida].media,2)}</td>`).join("")).join("")+`</tr>`).join("")+`</tbody>`;
+  };
+  h+=`<div class="scroll"><table class="est justa"><thead><tr><th rowspan="2">Cenário</th>${nomes.map(n=>`<th colspan="2" style="text-align:center">${esc(n)}</th>`).join("")}</tr><tr>${cs.map(()=>`<th>GA</th><th>DE</th>`).join("")}</tr></thead>`+
+    bloco("sem","Sem hora extra · cobertura média (%)","cobertura")+bloco("com","Com hora extra · hora extra média na semana (h)","hora extra")+`</table></div>`;
+  $("sens").innerHTML=h;
+}
+
+function anExato(){
+  const par=D.conjuntos.map(cj=>[cj,AN.conjuntos[cj]]).find(([,C])=>C&&C.exato.algoritmos&&C.exato.algoritmos.length);
+  $("secExato").hidden=!par;
+  if(!par)return;
+  const [cj,C]=par,E=C.exato,algs=E.algoritmos;
+  const lo=Math.floor(Math.min(...algs.map(a=>a.cobertura_m3-a.dp_m3))-1),hi=Math.ceil(E.teto_m3+1);
+  const pc=v=>(100*(v-lo)/(hi-lo)).toFixed(2)+"%";
+  const ref=`<i class="rf" style="left:${pc(E.melhor_m3)}"></i>`;
+  let h=`<p class="expl" style="margin:0;color:var(--soft);max-width:75ch">No cenário <b>${esc(descr({partes:partesDoNome(E.cenario)},false))}</b> do ${esc(frase("tempo",tempoDoConjunto(cj),dimensoes()[0][3]))}, o Gurobi encontrou uma semana com ${num(E.melhor_m3,2)} m³ e parou com gap de ${num(E.gap_pct,2)}%: o ótimo fica entre esse valor e o teto de ${num(E.teto_m3,2)} m³.</p>`;
+  h+=`<div class="dpl"><div class="dpl-r"><span>Teto do Gurobi<small>limite superior</small></span><span class="dpl-t">${ref}<i class="pt oco" style="left:${pc(E.teto_m3)}"></i></span><span>${num(E.teto_m3,2)} m³ <small>${num(E.teto_pct,2)}% da demanda</small></span></div>`+
+    `<div class="dpl-r"><span>Exato<small>melhor semana</small></span><span class="dpl-t">${ref}<i class="pt" style="left:${pc(E.melhor_m3)}"></i></span><span>${num(E.melhor_m3,2)} m³ <small>${num(E.melhor_pct,2)}% da demanda</small></span></div>`+
+    algs.map(a=>{const cor=`--pc:var(--${a.algoritmo==="GA"?"c1":"c2"})`;
+      return `<div class="dpl-r" style="${cor}"><span>${esc(a.algoritmo)}<small>${a.n} rodadas</small></span><span class="dpl-t">${ref}<i class="eb" style="left:${pc(a.cobertura_m3-a.dp_m3)};width:${(100*2*a.dp_m3/(hi-lo)).toFixed(2)}%"></i><i class="mx" style="left:${pc(a.melhor_m3)}"></i><i class="pt" style="left:${pc(a.cobertura_m3)}"></i></span><span>${num(a.cobertura_m3,2)} ± ${num(a.dp_m3,2)} m³ <small>melhor rodada: ${num(a.melhor_m3,2)} m³</small></span></div>`}).join("");
+  let marcas="";
+  for(let v=Math.ceil(lo/5)*5;v<=hi;v+=5)marcas+=`<span style="left:${pc(v)}">${v} m³</span>`;
+  h+=`<div class="dpl-r"><span></span><span class="dpl-e">${marcas}</span><span></span></div></div>`;
+  h+=`<div class="scroll"><table class="est"><thead><tr><th>Algoritmo</th><th>Abaixo do exato <span class="dp">média ± dp</span></th><th>IC de 95%</th><th>Menor e maior</th><th>Abaixo do teto</th><th class="esq">Teste</th><th>p Holm</th><th class="esq">Decisão</th></tr></thead><tbody>`+
+    algs.map(a=>`<tr><td class="esq">${esc(a.algoritmo)}</td><td>${num(a.distancia,2)}% <span class="dp">± ${num(a.dp_distancia,2)}</span></td><td>${num(a.ic[0],2)}% a ${num(a.ic[1],2)}%</td><td>${num(a.menor,2)}% e ${num(a.maior,2)}%</td><td>${num(a.ao_teto,2)}%</td><td class="esq">${esc(a.teste)}</td><td>${pCel(a.p_holm)}</td><td class="esq"><span class="dec">${esc(a.decisao)}</span></td></tr>`).join("")+`</tbody></table></div>`;
+  h+=`<p class="note">Ponto: cobertura média das rodadas; faixa: um desvio padrão para cada lado; traço: melhor rodada. A linha tracejada é a melhor semana do exato. Abaixo do exato: quanto a cobertura da rodada fica abaixo da melhor semana do exato, em % dela.</p>`;
+  $("exato").innerHTML=h;
+}
+
+function anInst(){
+  const I=AN.instancia;
+  const ROT={tamanho_populacao:"Tamanho da população",tamanho_torneio:"Tamanho do torneio",taxa_cruzamento:"Taxa de cruzamento",taxa_mutacao:"Taxa de mutação",n_elite:"Indivíduos de elite",fator_f:"Fator F",taxa_cr:"Taxa de cruzamento (CR)",max_avaliacoes:"Avaliações por rodada"};
+  const n=v=>typeof v==="number"?v.toLocaleString("pt-BR",{maximumFractionDigits:4}):String(v);
+  const lista=(t,o)=>`<div><h3>${t}</h3><dl>`+Object.entries(o).filter(([k])=>k!=="max_avaliacoes").map(([k,v])=>`<dt>${esc(ROT[k]||k.replace(/_/g," "))}</dt><dd>${esc(n(v))}</dd>`).join("")+`</dl></div>`;
+  $("inst").innerHTML=`<div class="stats" style="margin-top:8px"><div class="stat"><span>Bairros</span><strong>${I.bairros}</strong></div>
+    <div class="stat"><span>Material por semana</span><strong>${num(I.demanda_m3)} m³</strong></div>
+    <div class="stat"><span>Caminhões</span><strong>${I.capacidades_m3.length}</strong><span>baús de ${esc(juntar(I.capacidades_m3.map(c=>num(c))))} m³</span></div>
+    <div class="stat"><span>Rodadas por cenário</span><strong>${2*I.sementes}</strong><span>${I.sementes} sementes para cada algoritmo</span></div>
+    <div class="stat"><span>Avaliações por rodada</span><strong>${n(AN.ga.max_avaliacoes)}</strong></div></div>
+    <div class="par">${lista("GA · algoritmo genético",AN.ga)}${lista("DE · evolução diferencial",AN.de)}</div>
+    <p class="note">Parâmetros do GA e da DE ajustados com o irace.</p>`;
 }
 
 // ---------- o dia de cada caminhão ----------
@@ -1121,11 +1489,17 @@ function mostrar(){
   if(foco&&!(P&&P.segs.some(s=>s.tipo==="coleta"&&s.local===foco))){foco=null;focoRel=false}
 
   for(const b of $("visoes").children)b.setAttribute("aria-pressed",b.dataset.v===visao);
+  comparar();
+  // a análise não tem mapa nem folha: só os cenários e a estatística das rodadas
+  if(visao==="analise"){tocando=false;visaoNaTela=visao;seletor();grafico();todos();analise();return}
+  // o mapa estava escondido: mede de novo e enquadra a rota
+  if(visaoNaTela!=="coop"){map.invalidateSize(false);vistaChave=""}
+  visaoNaTela=visao;
   for(const b of $("semanas").children)b.setAttribute("aria-pressed",b.dataset.s===modo);
   for(const b of $("mapas").children)b.setAttribute("aria-pressed",b.dataset.m===mapa);
   $("comp").hidden=modo==="atual";$("comp").setAttribute("aria-pressed",comp);
   $("player").hidden=mapa!=="dia";
-  seletor();comparar();grafico();todos();buscar();
+  buscar();
 
   $("days").innerHTML=S.dias_semana.map(x=>`<button type="button" data-d="${esc(x)}" style="--dc:var(--d-${esc(x)})" aria-label="${esc(nomeDia(x))}" aria-pressed="${x===dia}">${esc(DIAS[x]?.[0]||x)}</button>`).join("");
   $("trucks").innerHTML=S.caminhoes.map(c=>`<button type="button" class="trk" data-c="${esc(c)}" aria-pressed="${c===cam}"><b>${esc(nomeCam(c))}</b><small>baú ${num(D.caminhoes[c].capacidade_m3)} m³</small></button>`).join("");
@@ -1155,6 +1529,7 @@ function mostrar(){
   vistaChave=vc;
   marcarFoco();atualizarRelogio();
   Promise.all([trajetos(k),comparando()?trajetos(S.atual):null]).then(([T,TA])=>{if(minha===vez)desenhar(T,TA,ajustar)});
+  if(rolarAoMapa){rolarAoMapa=false;requestAnimationFrame(()=>$("days").scrollIntoView({block:"start"}))}
 }
 
 // ---------- cliques ----------
@@ -1172,6 +1547,13 @@ noBotao("metricas",b=>{
 });
 noBotao("grafico",b=>abrir(b.dataset.s));
 $("todos").addEventListener("click",e=>{const t=e.target.closest("tr[data-s]");if(t)abrir(t.dataset.s)});
+$("verMapa").addEventListener("click",()=>{visao="coop";mapa="dia";rolarAoMapa=true;ir()});
+noBotao("conjuntos",b=>{cen=noConjunto(b.dataset.c);ir()});
+$("gaDe").addEventListener("click",e=>{const t=e.target.closest("tbody[data-s]");if(t)abrir(t.dataset.s)});
+noBotao("figs",b=>{figSel=b.dataset.f;anFiguras(AN.conjuntos[conjunto()],conjunto())});
+noBotao("figura",b=>{figComp=figComp===b.dataset.c?null:b.dataset.c;anFiguras(AN.conjuntos[conjunto()],conjunto())});
+// figura larga em tela estreita: mantém um tamanho legível e rola para o lado
+$("figura").addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.style.minWidth=Math.round(e.target.naturalWidth*.55)+"px"},true);
 $("bairro").addEventListener("input",buscar);
 noBotao("achados",b=>irPara(b.dataset.l,true));
 noBotao("days",b=>{dia=b.dataset.d;ir()});
