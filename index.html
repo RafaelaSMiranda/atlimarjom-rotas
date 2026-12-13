@@ -78,6 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 #semanas button{font:700 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:50px;padding:0 22px}
 .resumo-cen{margin:0;font-size:15px;opacity:.95;max-width:60ch}
 .lk{font:inherit;font-weight:600;color:inherit;background:transparent;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.resumo-cen .lk{margin-right:12px}
 .lede{font:600 clamp(18px,2.1vw,22px)/1.35 Barlow,sans-serif;max-width:60ch;margin:18px 0 0}
 .placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:16px}
 .placar div{background:rgba(255,255,255,.13);border-radius:12px;padding:12px 16px}
@@ -469,7 +470,7 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
     <div class="seg" id="semanas" role="group" aria-label="Qual rota mostrar">
       <button data-s="proposta">Rota proposta</button><button data-s="atual">Rota atual</button>
     </div>
-    <p class="resumo-cen so-coop"><span id="resumoCen"></span> <button class="lk" id="verCen" type="button">Ver outros cenários</button></p>
+    <p class="resumo-cen so-coop"><span id="resumoCen"></span> <button class="lk" id="voltarCen" type="button" hidden>Voltar à proposta principal</button> <button class="lk" id="verCen" type="button">Ver outros cenários</button></p>
   </div>
   <p class="lede so-coop" id="lede"></p>
   <div class="placar so-coop" id="placar"></div>
@@ -580,7 +581,7 @@ body.carregando header .wrap>:not(.top),body.carregando .painel,body.carregando 
 <div class="band an so-analise"><div class="wrap">
   <section class="sec" aria-label="Estatística das rodadas">
     <h2>Estatística das rodadas</h2>
-    <p class="expl">Cada conjunto reúne as rodadas do GA e da DE feitas com o mesmo tempo de coleta, isto é, com o mesmo α (o fator que multiplica o tempo de coleta calculado). As análises abaixo são do conjunto do cenário escolhido.</p>
+    <p class="expl">Cada conjunto reúne as rodadas do GA e da DE feitas com o mesmo tempo de coleta, isto é, com o mesmo α (o fator que multiplica o tempo de coleta calculado). As análises abaixo começam no conjunto do cenário escolhido; trocar de conjunto aqui não muda o cenário nem a rota do mapa.</p>
     <div class="chips" id="conjuntos" role="group" aria-label="Conjunto de rodadas"></div>
     <p class="finding" id="anFrase"></p>
     <div class="stats" id="anPlacar"></div>
@@ -675,6 +676,7 @@ let foco=null,focoRel=false;                       // bairro em destaque no mapa
 let rel=480,T0=480,T1=1080,TL0=480,TL1=1080;       // relógio (minutos) e limites do dia e da linha do tempo
 let tocando=false,vel=1,ultimo=0,chaveRel="",piAgora=-2,linhas=[];
 let map,camada,camadaMov,rendRota,ruas=null,ruasLigadas=false,linhaRuas=null,moveis=[],vez=0,vistaChave="",mapaPronto=false;
+let cenPadrao=null,conjSel=null,conjCen=null;   // proposta que abre a página; conjunto escolhido só para a estatística
 let AN=null,anPedido=null,anErro=false,figSel=null,figComp=null,relDe="",visaoNaTela=null,rolarAoMapa=false;   // visão de análise
 const TRAJ={},PLANO=new Map(),GEO=new Map(),ONDE={},CORES=new Map();
 
@@ -726,6 +728,7 @@ function pronto(dados,dadosRuas){
   // no empate, primeiro o que não usa hora extra e depois o de menos estrada
   const ordem=c=>{const S=D.semanas[c];return [S.resumo.hora_extra_h,S.partes.extra==="com"?1:0,S.resumo.estrada_min]};
   cen=lista.filter(c=>D.semanas[c].conjunto===D.conjuntos[0]&&D.semanas[c].resumo.bairros_fora.length===0).sort((a,b)=>{const x=ordem(a),y=ordem(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]})[0]||lista[0];
+  cenPadrao=cen;
   const J=D.jornada;
   const medida=lista.map(c=>D.semanas[c]).find(S=>S.partes.tempo==="medido");
   const inter=lista.map(c=>D.semanas[c]).find(S=>S.partes.tempo==="intermediario");
@@ -814,7 +817,12 @@ function comparar(){
     linhasT.map(([rot,f,v,dir])=>`<tr><td>${rot}</td><td class="${cls("proposta",v(P),v(A),dir)}">${f(P)}</td><td class="${cls("atual",v(A),v(P),dir)}">${f(A)}</td></tr>`).join("")+`</tbody>`;
   // visão da cooperativa: uma frase e três números da rota que está na tela
   $("lede").textContent=f1("A rota proposta");
-  $("resumoCen").textContent="Proposta: "+descr(D.semanas[cen],valores("tempo").length>1)+".";
+  // o mapa mostra o cenário escolhido na análise (ou o do link): a linha diz qual é o modelo e o alfa
+  const varios=valores("tempo").length>1;
+  let proposta=descr(D.semanas[cen],varios);
+  if(varios)proposta=proposta.replace(" · "," "+alfaTxt(D.semanas[cen].partes.tempo)+" · ");
+  $("resumoCen").textContent=(cen===cenPadrao?"Proposta: ":"Outro cenário: ")+proposta+".";
+  $("voltarCen").hidden=cen===cenPadrao;
   const R=modo==="atual"?A:P,O=modo==="atual"?P:A,outro=modo==="atual"?"na proposta":"hoje";
   const fimDe=r=>r.termino_mais_tarde.hora.slice(0,5)+(r.termino_mais_tarde.hora.endsWith("(+1d)")?" do dia seguinte":"");
   $("placar").innerHTML=`<div><span>Hora extra na semana</span><strong>${num(R.hora_extra_h)} h</strong><small>${outro}: ${num(O.hora_extra_h)} h</small></div>
@@ -878,7 +886,9 @@ const alfaDoTempo=t=>{const k=cenarios().find(c=>String(D.semanas[c].partes.temp
 const alfaTxt=t=>{const a=alfaDoTempo(t);return a==null?"":`(α = ${String(a).replace(".",",")})`};
 const alfaHtml=t=>{const x=alfaTxt(t);return x?` <span class="alfa">${x}</span>`:""};
 const modeloComAlfa=t=>(rotulo("tempo",t,dimensoes()[0][2])+" "+alfaTxt(t)).trim();
-const conjunto=()=>D.semanas[cen].conjunto;
+// o conjunto escolhido nos botões vale enquanto o cenário for o mesmo; ao escolher outro
+// cenário, a estatística passa para o conjunto dele
+const conjunto=()=>{if(conjSel&&conjCen===cen)return conjSel;conjSel=null;return D.semanas[cen].conjunto};
 const tempoDoConjunto=cj=>{const k=cenarios().find(c=>D.semanas[c].conjunto===cj);return k?D.semanas[k].partes.tempo:null};
 const CURTO={almoco:"almoço",extra:"hora extra",n_vizinhos:"vizinhos",sexta:"sexta livre",caminhoes:"3º caminhão",sabado:"sábado"};
 const juntar=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l[l.length-1]:l.join("");
@@ -899,12 +909,6 @@ function nomeConjunto(cj){
     if(varia.length)nome+=" · "+juntar(varia.map(d=>CURTO[d]));
   }
   return nome;
-}
-// cenário do conjunto pedido que mais se parece com o que está na tela
-function noConjunto(cj){
-  const P=D.semanas[cen].partes;
-  const iguais=c=>Object.keys(P).filter(x=>x!=="tempo"&&String(D.semanas[c].partes[x])===String(P[x])).length;
-  return cenarios().filter(c=>D.semanas[c].conjunto===cj).sort((a,b)=>iguais(b)-iguais(a))[0];
 }
 
 function analise(){
@@ -1568,6 +1572,7 @@ function mostrar(){
 const noBotao=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b&&$(id).contains(b))f(b)});
 noBotao("visoes",b=>{visao=b.dataset.v;ir()});
 $("verCen").addEventListener("click",()=>{visao="analise";ir()});
+$("voltarCen").addEventListener("click",()=>{cen=cenPadrao;modo="proposta";ir()});
 noBotao("semanas",b=>{modo=b.dataset.s;ir()});
 noBotao("grupos",b=>trocar(b.dataset.k,b.dataset.v));
 noBotao("metricas",b=>{
@@ -1579,8 +1584,8 @@ noBotao("metricas",b=>{
 noBotao("grafico",b=>abrir(b.dataset.s));
 $("todos").addEventListener("click",e=>{const t=e.target.closest("tr[data-s]");if(t)abrir(t.dataset.s)});
 $("verMapa").addEventListener("click",()=>{visao="coop";mapa="dia";rolarAoMapa=true;ir()});
-noBotao("conjuntos",b=>{cen=noConjunto(b.dataset.c);ir()});
-$("gaDe").addEventListener("click",e=>{const t=e.target.closest("tbody[data-s]");if(t)abrir(t.dataset.s)});
+noBotao("conjuntos",b=>{conjSel=b.dataset.c;conjCen=cen;suave(mostrar)});
+$("gaDe").addEventListener("click",e=>{const t=e.target.closest("tbody[data-s]");if(!t)return;const cj=conjunto();abrir(t.dataset.s);conjSel=cj;conjCen=cen});
 noBotao("figs",b=>{figSel=b.dataset.f;anFiguras(AN.conjuntos[conjunto()],conjunto())});
 noBotao("figura",b=>{figComp=figComp===b.dataset.c?null:b.dataset.c;anFiguras(AN.conjuntos[conjunto()],conjunto())});
 // figura larga em tela estreita: mantém um tamanho legível e rola para o lado
